@@ -150,6 +150,64 @@ function decodeQR(image) {
   return null;
 }
 
+
+// Capture only the central QR scanning area from the camera.
+function captureQrRegion(video) {
+  if (!video || !video.videoWidth || !video.videoHeight) {
+    throw new Error("Camera frame is not available.");
+  }
+
+  const rect = video.getBoundingClientRect();
+
+  if (!rect.width || !rect.height) {
+    throw new Error("Camera dimensions are unavailable.");
+  }
+
+  // Match the central scanning box configured in Html5Qrcode.
+  const boxSize = Math.min(rect.width, rect.height, 350) * 0.8;
+
+  const scaleX = video.videoWidth / rect.width;
+  const scaleY = video.videoHeight / rect.height;
+
+  const cropWidth = Math.min(
+    video.videoWidth,
+    Math.round(boxSize * scaleX)
+  );
+
+  const cropHeight = Math.min(
+    video.videoHeight,
+    Math.round(boxSize * scaleY)
+  );
+
+  const sourceX = Math.round((video.videoWidth - cropWidth) / 2);
+  const sourceY = Math.round((video.videoHeight - cropHeight) / 2);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = cropWidth;
+  canvas.height = cropHeight;
+
+  const context = canvas.getContext("2d");
+
+  if (!context) {
+    throw new Error("Unable to create camera image.");
+  }
+
+  context.drawImage(
+    video,
+    sourceX,
+    sourceY,
+    cropWidth,
+    cropHeight,
+    0,
+    0,
+    cropWidth,
+    cropHeight
+  );
+
+  return canvas;
+}
+
+
 // Demo trusted-recipient database.
 // These are fictional test records, NOT real verified merchants.
 const trustedRecipients = [
@@ -662,6 +720,78 @@ result.redirectStatus = "NOT CHECKED";
   };
 }
 
+
+function getFinalAssessment(result) {
+  const score = Number(result.score || 0);
+
+  const prediction = String(
+    result.mlAnalysis?.predicted_class || ""
+  ).toLowerCase();
+
+  // Content analysis takes priority when it detects strong indicators.
+  if (score >= 60) {
+    return {
+      status: "HIGH RISK",
+      className: "high",
+      message: "Multiple or serious suspicious QR content indicators detected."
+    };
+  }
+
+  if (score >= 30) {
+    return {
+      status: "MEDIUM RISK",
+      className: "medium",
+      message: "Suspicious QR content indicators detected. Review before proceeding."
+    };
+  }
+
+  // CNN warning, even when QR content checks find no issue.
+  if (prediction === "malicious") {
+    return {
+      status: "REVIEW REQUIRED",
+      className: "medium",
+      message: "The AI detected a potentially malicious image pattern. QR content checks did not detect suspicious indicators. Verify independently."
+    };
+  }
+
+  // A name mismatch requires manual review.
+  if (result.verificationStatus === "NAME MISMATCH") {
+    return {
+      status: "REVIEW REQUIRED",
+      className: "medium",
+      message: "The recipient name does not match the local reference record."
+    };
+  }
+
+  // An unknown recipient must not be labelled safe.
+  if (
+    result.category === "UPI" &&
+    result.verificationStatus === "NOT VERIFIED"
+  ) {
+    return {
+      status: "REVIEW REQUIRED",
+      className: "medium",
+      message: "The UPI recipient could not be verified. Confirm the recipient independently."
+    };
+  }
+
+  // Missing AI result means the analysis is incomplete.
+  if (!prediction) {
+    return {
+      status: "ANALYSIS INCOMPLETE",
+      className: "medium",
+      message: "AI image classification is unavailable. The content checks alone cannot establish safety."
+    };
+  }
+
+  return {
+    status: "NO SUSPICIOUS INDICATORS DETECTED",
+    className: "low",
+    message: "The available image and content checks did not identify suspicious indicators. This does not guarantee safety."
+  };
+}
+
+
 function analyzeQR(data) {
   return classifyQR(data);
 }
@@ -681,6 +811,24 @@ function QRScanner() {
 
   const inputRef = useRef(null);
   const imageUrlRef = useRef(null);
+  async function analyzeQRImageWithML(imageFile) {
+  const formData = new FormData();
+  formData.append("file", imageFile);
+
+  const response = await fetch(
+    "http://127.0.0.1:8000/analyze/qr-image",
+    {
+      method: "POST",
+      body: formData
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error("QR image ML analysis failed.");
+  }
+
+  return await response.json();
+}
 
   function resetScanner() {
     stopCamera();
@@ -733,26 +881,48 @@ function QRScanner() {
 
     const image = new Image();
 
-    image.onload = () => {
-      try {
-        const decodedData = decodeQR(image);
+    image.onload = async () => {
+  try {
+    const decodedData = decodeQR(image);
 
-        if (!decodedData) {
-          setError(
-            "QR code not detected. Try a sharper, brighter image with the complete QR code visible."
-          );
-          return;
-        }
+    if (!decodedData) {
+      setError(
+        "QR code not detected. Try a sharper, brighter image with the complete QR code visible."
+      );
+      return;
+    }
 
-        setResult(analyzeQR(decodedData));
+    // Existing QR content analysis
+    const qrResult = analyzeQR(decodedData);
 
-      } catch (err) {
-        console.error("QR scanner error:", err);
-        setError("Image processing failed. Please try another image.");
-      } finally {
-        setLoading(false);
-      }
-    };
+    // New CNN image classification
+    try {
+      const mlResult = await analyzeQRImageWithML(selectedFile);
+
+qrResult.mlAnalysis = {
+  ...mlResult,
+  success: true
+};
+
+    } catch (mlError) {
+      console.error("ML analysis error:", mlError);
+
+      qrResult.mlAnalysis = {
+        success: false,
+        error: "AI image classification is currently unavailable."
+      };
+    }
+
+    setResult(qrResult);
+
+  } catch (err) {
+    console.error("QR scanner error:", err);
+    setError("Image processing failed. Please try another image.");
+
+  } finally {
+    setLoading(false);
+  }
+};
 
     image.onerror = () => {
       setLoading(false);
@@ -805,24 +975,77 @@ async function startCamera() {
         },
         aspectRatio: 1
       },
-      async (decodedText) => {
-        // Ignore repeated callbacks after the first successful scan.
-        if (!scanner.isScanning) return;
+      
+async (decodedText) => {
+  if (!scanner.isScanning) return;
 
-        setResult(analyzeQR(decodedText));
-        setError("");
+  // Stop duplicate processing of the same scan.
+  if (scanner._qrScanHandled) return;
+  scanner._qrScanHandled = true;
 
-        try {
-          await scanner.stop();
-        } catch (stopError) {
-          console.warn("Camera stop warning:", stopError);
-        }
+  setError("");
+  setLoading(true);
 
-        setCameraRunning(false);
-      },
-      () => {
-        // Individual unsuccessful scan frames are normal.
-      }
+  // First analyze the decoded QR content.
+  const qrResult = analyzeQR(decodedText);
+
+  try {
+    // Capture the actual camera frame before stopping the camera.
+    const video = document.querySelector(
+      "#qr-camera-reader video"
+    );
+
+    if (!video || !video.videoWidth || !video.videoHeight) {
+      throw new Error("Camera frame is not available.");
+    }
+
+    const canvas = captureQrRegion(video);
+
+    // Convert camera frame into an image file.
+    const blob = await new Promise((resolve, reject) => {
+      canvas.toBlob((imageBlob) => {
+        if (imageBlob) resolve(imageBlob);
+        else reject(new Error("Unable to capture camera image."));
+      }, "image/jpeg", 0.92);
+    });
+
+    const cameraImage = new File(
+      [blob],
+      "camera-qr-scan.jpg",
+      { type: "image/jpeg" }
+    );
+
+    // Send camera image to the CNN backend.
+    const mlResult = await analyzeQRImageWithML(cameraImage);
+
+    qrResult.mlAnalysis = {
+      ...mlResult,
+      success: true
+    };
+
+  } catch (mlError) {
+    console.error("Camera AI analysis error:", mlError);
+
+    qrResult.mlAnalysis = {
+      success: false,
+      error: mlError.message ||
+        "Camera AI classification is unavailable."
+    };
+  }
+
+  setResult(qrResult);
+  setLoading(false);
+
+  try {
+    await scanner.stop();
+  } catch (stopError) {
+    console.warn("Camera stop warning:", stopError);
+  }
+
+  scanner._qrScanHandled = false;
+  setCameraRunning(false);
+}
+
     );
 
     setCameraRunning(true);
@@ -853,6 +1076,7 @@ async function startCamera() {
 
 async function stopCamera() {
   const scanner = scannerRef.current;
+  scanner._qrScanHandled = false;
 
   if (!scanner) {
     setCameraRunning(false);
@@ -882,6 +1106,9 @@ useEffect(() => {
     }
   };
 }, []);
+const finalAssessment = result
+  ? getFinalAssessment(result)
+  : null;
 
 
   return (
@@ -1045,15 +1272,69 @@ useEffect(() => {
 
           {result && (
             <div className="qr-result">
+            {/* CNN IMAGE CLASSIFICATION */}
+
+{result.mlAnalysis?.predicted_class && (
+  <div className={`qr-ml-result ${
+    result.mlAnalysis.predicted_class === "malicious"
+      ? "ml-danger"
+      : "ml-safe"
+  }`}>
+
+    <h4>AI Image Classification</h4>
+
+    <div className="qr-detail">
+      <span>Model Prediction</span>
+      <strong>
+        {result.mlAnalysis.predicted_class.toUpperCase()}
+      </strong>
+    </div>
+
+    <div className="qr-detail">
+      <span>Model Confidence</span>
+      <strong>{result.mlAnalysis.confidence}%</strong>
+    </div>
+
+    <div className="qr-detail">
+      <span>Malicious Probability</span>
+      <strong>{result.mlAnalysis.malicious_probability}%</strong>
+    </div>
+
+    <div className="qr-detail">
+      <span>AI Risk Level</span>
+      <strong>{result.mlAnalysis.risk_level}</strong>
+    </div>
+
+    <p>{result.mlAnalysis.warning}</p>
+
+    <small>Model: {result.mlAnalysis.model}</small>
+
+  </div>
+)}
+
+{result.mlAnalysis && !result.mlAnalysis.predicted_class && (
+  <div className="qr-error">
+    {result.mlAnalysis.error}
+  </div>
+)}
 
               
-<div className={`risk-status ${
-  result.level === "HIGH RISK"
-    ? "high"
-    : result.level === "MEDIUM RISK"
-    ? "medium"
-    : "low"
-}`}>
+
+<div className={`risk-status ${finalAssessment.className}`}>
+  <h3>{finalAssessment.status}</h3>
+
+  <p>QR Content Risk Score: {result.score}/100</p>
+
+  <small>{finalAssessment.message}</small>
+
+  <p>
+    Recipient verification: {result.verificationStatus}
+  </p>
+</div>
+
+<div className="qr-result-section">
+  <h4>QR Information</h4>
+
 
   <h3>{result.level}</h3>
 

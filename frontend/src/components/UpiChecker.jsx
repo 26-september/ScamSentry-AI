@@ -1,4 +1,4 @@
-
+import { analyzeUpiRisk } from "../utils/upiRiskAnalyzer";
 import { useState } from "react";
 import { validateUpiId } from "../utils/upiValidator";
 import upiDatabase from "../data/upiDatabase";
@@ -25,15 +25,18 @@ export default function UpiChecker() {
       return;
     }
 
-    setResult({
-      ...formatResult,
-      upiId: cleanedId,
-      databaseStatus: "NOT_FOUND",
-      riskScore: null,
-      reports: 0,
-      databaseMessage:
-        "No individual fraud record was found. This does not mean the account is safe.",
-    });
+    const riskAnalysis = analyzeUpiRisk(cleanedId);
+
+setResult({
+  ...formatResult,
+  ...riskAnalysis,
+  upiId: cleanedId,
+  databaseStatus: "NOT_FOUND",
+  riskScore: null,
+  reports: 0,
+  databaseMessage:
+    "No individual fraud record was found. This does not mean the account is safe.",
+});
   };
 
   const handleClear = () => {
@@ -131,11 +134,43 @@ export default function UpiChecker() {
                 </div>
 
                 <div className="upi-detail-row">
-                  <span>Provider</span>
-                  <strong>@{result.handle}</strong>
-                </div>
-              </div>
+  <span>UPI Handle</span>
+  <strong>@{result.handle}</strong>
+</div>
 
+<div className="upi-detail-row">
+  <span>Mapped Provider</span>
+  <strong>{result.provider}</strong>
+</div>
+
+<div className="upi-detail-row">
+  <span>Handle Recognition</span>
+  <strong>
+    {result.providerRecognized ? "Recognized" : "Unknown"}
+  </strong>
+</div>
+              </div>
+{/* SUSPICIOUS KEYWORD ANALYSIS */}
+<div className="upi-details-card">
+  <h3>Suspicious Keyword Analysis</h3>
+
+  <p>{result.message}</p>
+
+  {(result.matchedKeywords || []).length > 0 && (
+    <div>
+      <strong>Matched keywords:</strong>
+      <ul>
+        {(result.matchedKeywords || []).map((keyword) => (
+          <li key={keyword}>{keyword}</li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  <p>
+    <strong>Assessment:</strong> {result.riskLevel}
+  </p>
+</div>
               {/* DATABASE STATUS */}
               <div
                 className="upi-risk-card"
@@ -182,14 +217,22 @@ export default function UpiChecker() {
                 </div>
 
                 <div className="upi-report-card">
-                  <div className="upi-report-number">0</div>
-                  <div>
-                    <strong>Individual Account Reports</strong>
-                    <p>No account-specific reports available.</p>
-                  </div>
-                </div>
-              </div>
+  <div className="upi-report-number">
+    {result.databaseStatus === "NOT_FOUND" ? "N/A" : result.reports ?? "N/A"}
+  </div>
 
+  <div>
+    <strong>Individual Account Reports</strong>
+    <p>
+      {result.databaseStatus === "NOT_FOUND"
+        ? "No matching individual account record was found. Report count is unavailable."
+        : result.reports > 0
+        ? "Reports recorded in the available database."
+        : "No verified account-specific report count is available."}
+    </p>
+  </div>
+</div>
+</div>
               {/* SCAM INTELLIGENCE */}
               <div className="upi-intelligence-section">
                 <div className="upi-intelligence-header">

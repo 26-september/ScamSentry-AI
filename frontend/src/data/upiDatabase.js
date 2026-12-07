@@ -68,11 +68,11 @@ const upiDatabase = [
     recommendedAction:
       "Remember that scanning a QR code and entering a UPI PIN generally authorizes sending money, not receiving it. Verify the transaction before approving.",
     source: {
-      organization: "Reserve Bank of India",
-      title: "Consumer Awareness - Cyber Threats and Frauds",
-      url: "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=53185",
-      publishedDate: "2022-01-28",
-    },
+  organization: "Reserve Bank of India",
+  title: "BE(A)WARE - Scam through QR Code Scan",
+  url: "https://m.rbi.org.in/commonperson/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=14",
+  publishedDate: "2022",
+},
   },
 
   {
@@ -118,11 +118,11 @@ const upiDatabase = [
     recommendedAction:
       "Avoid installing applications from unknown sources. Never allow unknown individuals to remotely control your banking device.",
     source: {
-      organization: "Reserve Bank of India",
-      title: "Consumer Awareness - Cyber Threats and Frauds",
-      url: "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=53185",
-      publishedDate: "2022-01-28",
-    },
+  organization: "Reserve Bank of India",
+  title: "BE(A)WARE - Financial Awareness Guide",
+  url: "https://m.rbi.org.in/commonperson/Upload/english/Content/PDFs/English%20BEAWARE.pdf",
+  publishedDate: "2022",
+},
   },
 ];
 

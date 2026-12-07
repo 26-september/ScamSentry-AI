@@ -570,3 +570,38 @@
 .recipient-verification.unverified strong {
   color: #fbbf24;
 }
+/* AI QR image classification */
+
+.qr-ml-result {
+  padding: 18px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  border: 1px solid;
+}
+
+.qr-ml-result h4 {
+  margin-bottom: 15px;
+}
+
+.qr-ml-result p {
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+.qr-ml-result small {
+  display: block;
+  margin-top: 10px;
+  opacity: 0.75;
+}
+
+.qr-ml-result.ml-danger {
+  background: rgba(239, 68, 68, 0.10);
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.qr-ml-result.ml-safe {
+  background: rgba(34, 197, 94, 0.10);
+  border-color: #22c55e;
+  color: #22c55e;
+}

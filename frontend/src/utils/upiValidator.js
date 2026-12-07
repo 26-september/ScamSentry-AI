@@ -1,64 +1,48 @@
 
-export function validateUpiId(upiId) {
-  const value = (upiId || "").trim().toLowerCase();
+import upiProviderPatterns from "../data/upiProviderPatterns";
 
-  if (!value) {
+export function validateUpiId(upiId) {
+  if (!upiId || typeof upiId !== "string") {
     return {
       valid: false,
       message: "Please enter a UPI ID.",
     };
   }
 
-  if (/\s/.test(value)) {
+  const cleanedId = upiId.trim().toLowerCase();
+
+  // Basic UPI ID structure validation
+  const upiRegex = /^[a-z0-9][a-z0-9._-]{1,255}@[a-z0-9]{2,64}$/;
+
+  if (!upiRegex.test(cleanedId)) {
     return {
       valid: false,
-      message: "UPI ID cannot contain spaces.",
+      message: "Invalid UPI ID format. Example: username@okaxis",
     };
   }
 
-  if (value.length > 50) {
+  const [username, handle] = cleanedId.split("@");
+
+  if (!username || !handle) {
     return {
       valid: false,
-      message: "UPI ID is too long.",
+      message: "Invalid UPI ID structure.",
     };
   }
 
-  const parts = value.split("@");
-
-  if (parts.length !== 2) {
-    return {
-      valid: false,
-      message: "UPI ID must contain exactly one @ symbol.",
-    };
-  }
-
-  const [username, handle] = parts;
-
-  const usernamePattern = /^[a-z0-9][a-z0-9._-]*[a-z0-9]$/;
-  const handlePattern = /^[a-z0-9][a-z0-9.-]*[a-z0-9]$/;
-
-  if (username.length < 3 || !usernamePattern.test(username)) {
-    return {
-      valid: false,
-      message: "Invalid UPI username format.",
-    };
-  }
-
-  if (handle.length < 2 || !handlePattern.test(handle)) {
-    return {
-      valid: false,
-      message: "Invalid UPI provider handle.",
-    };
-  }
+  const provider = upiProviderPatterns.find(
+    (item) => item.handle === handle
+  );
 
   return {
     valid: true,
-    status: "VALID FORMAT",
-    message: "UPI ID format appears valid. Recipient identity has not been verified.",
-    upiId: value,
+    upiId: cleanedId,
     username,
     handle,
-    verificationStatus: "NOT VERIFIED",
-    risk: "UNKNOWN",
+    provider: provider ? provider.provider : "Unknown provider",
+    providerRecognized: Boolean(provider),
+    message: provider
+      ? "Valid UPI ID format. Recognized handle."
+      : "Valid-looking UPI ID format, but provider handle is not recognized.",
   };
 }
