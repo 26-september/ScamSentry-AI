@@ -1,5 +1,10 @@
 import UpiChecker from "./components/UpiChecker";
 import MessageAnalyzer from "./components/MessageAnalyzer";
+import TransactionAnalyzer from "./components/TransactionAnalyzer";
+import TransactionSimulator from "./components/TransactionSimulator";
+import URLChecker from "./components/URLChecker";
+import ScanHistory from "./components/ScanHistory";
+
 import { useState } from "react";
 import {
   ShieldCheck, LayoutDashboard, ScanQrCode, AtSign,
@@ -281,6 +286,14 @@ function App() {
   <UpiChecker />
 ) : activePage === "Message Analyzer" ? (
   <MessageAnalyzer />
+)  : activePage === "Transaction Analyzer" ? (
+  <TransactionAnalyzer />
+) : activePage === "URL Checker" ? (
+  <URLChecker />
+) : activePage === "Transaction Simulator" ? (
+  <TransactionSimulator />
+) : activePage === "Scan History" ? (
+  <ScanHistory />
 ) : (
             <section className="tool-page">
               <div className="eyebrow"><span/> SCAMSENTRY AI SECURITY TOOL</div>

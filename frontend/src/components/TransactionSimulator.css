@@ -1,0 +1,586 @@
+
+.simulator-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px;
+  box-sizing: border-box;
+  color: #e5e7eb;
+}
+
+.simulator-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.simulator-header h1 {
+  font-size: 30px;
+  color: #f8fafc;
+  margin: 8px 0;
+}
+
+.simulator-header p,
+.simulator-section-heading p,
+.simulator-info > p,
+.simulator-result-heading p {
+  color: #94a3b8;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.simulator-eyebrow,
+.simulator-info-label {
+  color: #38bdf8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.simulator-model-tag {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border: 1px solid #28506b;
+  background: #10263a;
+  border-radius: 30px;
+  color: #7dd3fc;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.simulator-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+.simulator-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.simulator-card,
+.simulator-info,
+.simulator-dashboard,
+.simulator-analysis-card {
+  background: #111c30;
+  border: 1px solid #263650;
+  border-radius: 16px;
+}
+
+.simulator-card,
+.simulator-info {
+  padding: 25px;
+}
+
+.simulator-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.simulator-section-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #123450;
+  color: #38bdf8;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.simulator-section-heading h2,
+.simulator-info h2 {
+  margin: 0 0 5px;
+  color: #f8fafc;
+}
+
+.simulator-card label {
+  display: block;
+  margin: 18px 0 8px;
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.simulator-card input,
+.simulator-card select {
+  width: 100%;
+  padding: 13px 14px;
+  box-sizing: border-box;
+  border: 1px solid #334765;
+  border-radius: 9px;
+  background: #0b1425;
+  color: #f8fafc;
+  font-size: 15px;
+  outline: none;
+}
+
+.simulator-card input:focus,
+.simulator-card select:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+.simulator-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.simulator-actions button {
+  flex: 1;
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  background: #0284c7;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.simulator-actions button:hover {
+  background: #0369a1;
+  transform: translateY(-1px);
+}
+
+.simulator-actions .simulator-clear {
+  background: #334155;
+}
+
+.simulator-actions .simulator-clear:hover {
+  background: #475569;
+}
+
+.simulator-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.simulator-info-label {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.simulator-info h2 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.simulator-feature {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  margin-top: 23px;
+}
+
+.simulator-feature > span {
+  color: #38bdf8;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.simulator-feature strong {
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.simulator-feature p {
+  margin: 5px 0 0;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.simulator-info-note {
+  margin-top: 25px;
+  padding: 15px;
+  background: #0b1425;
+  border: 1px solid #263650;
+  border-radius: 10px;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.simulator-info-note strong {
+  color: #cbd5e1;
+}
+
+.simulator-error {
+  margin-top: 16px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+  font-size: 14px;
+}
+
+/* RESULT DASHBOARD */
+
+.simulator-dashboard {
+  margin-top: 28px;
+  padding: 26px;
+}
+
+.simulator-result-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.simulator-result-heading h2 {
+  margin: 8px 0;
+  color: #f8fafc;
+  font-size: 23px;
+}
+
+.simulator-risk-badge {
+  padding: 10px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.simulator-risk-badge.low {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid #16a34a;
+  color: #4ade80;
+}
+
+.simulator-risk-badge.medium {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid #d97706;
+  color: #fbbf24;
+}
+
+.simulator-risk-badge.high {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid #dc2626;
+  color: #f87171;
+}
+
+.simulator-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.simulator-metric-card {
+  padding: 20px;
+  background: #0b1425;
+  border: 1px solid #263650;
+  border-radius: 13px;
+  min-width: 0;
+}
+
+.simulator-metric-card > span {
+  display: block;
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 13px;
+}
+
+.simulator-metric-card strong {
+  display: block;
+  color: #f8fafc;
+  font-size: 27px;
+  overflow-wrap: anywhere;
+}
+
+.simulator-metric-card small {
+  display: block;
+  color: #94a3b8;
+  margin-top: 8px;
+}
+
+.simulator-progress {
+  width: 100%;
+  height: 7px;
+  background: #263650;
+  border-radius: 20px;
+  margin-top: 15px;
+  overflow: hidden;
+}
+
+.simulator-progress > div {
+  height: 100%;
+  border-radius: inherit;
+  background: #38bdf8;
+  transition: width 0.4s ease;
+}
+
+.fraud-metric .simulator-progress > div {
+  background: #ef4444;
+}
+
+.legitimate-metric .simulator-progress > div {
+  background: #22c55e;
+}
+
+.prediction-metric .simulator-progress > div {
+  background: #a78bfa;
+}
+
+.simulator-analysis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.simulator-analysis-card {
+  padding: 22px;
+}
+
+.simulator-analysis-card h3 {
+  color: #f8fafc;
+  margin: 0 0 18px;
+  font-size: 17px;
+}
+
+.simulator-indicator-list,
+.simulator-recommendation-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.simulator-indicator-list li,
+.simulator-recommendation-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 13px 0;
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.simulator-indicator-list li span,
+.simulator-recommendation-list li span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 21px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.simulator-indicator-list li span {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.simulator-recommendation-list li span {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.15);
+}
+
+.simulator-analysis-card > p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.simulator-disclaimer {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.08);
+  border-radius: 11px;
+}
+
+.simulator-disclaimer strong {
+  color: #fbbf24;
+}
+
+.simulator-disclaimer p {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .simulator-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .simulator-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .prediction-metric {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 650px) {
+  .simulator-page {
+    padding: 18px;
+  }
+
+  .simulator-header,
+  .simulator-result-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .simulator-header h1 {
+    font-size: 25px;
+  }
+
+  .simulator-metrics,
+  .simulator-analysis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prediction-metric {
+    grid-column: auto;
+  }
+
+  .simulator-actions {
+    flex-direction: column;
+  }
+
+  .simulator-dashboard {
+    padding: 18px;
+  }
+}
+
+/* =================================
+   TRANSACTION SIMULATOR FORM UPGRADE
+================================= */
+
+.simulator-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.simulator-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.simulator-field label {
+  color: #dbeafe;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.simulator-field input,
+.simulator-field select {
+  width: 100%;
+  min-height: 49px;
+  padding: 12px 14px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  outline: none;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.simulator-field input::placeholder {
+  color: #8292a8;
+}
+
+.simulator-field input:focus,
+.simulator-field select:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+.simulator-field select option {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+/* Transaction summary */
+
+.simulator-transaction-summary {
+  margin: 24px 0;
+  padding: 22px;
+  background: #111e30;
+  border: 1px solid #293b54;
+  border-radius: 14px;
+}
+
+.simulator-transaction-summary h3 {
+  margin: 0 0 18px;
+  color: #f1f5f9;
+  font-size: 17px;
+}
+
+.simulator-transaction-summary > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #293b54;
+}
+
+.simulator-transaction-summary > div:last-child {
+  border-bottom: none;
+}
+
+.simulator-transaction-summary span {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.simulator-transaction-summary strong {
+  color: #e2e8f0;
+  font-size: 14px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* Responsive layout */
+
+@media (max-width: 700px) {
+  .simulator-field-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .simulator-transaction-summary > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .simulator-transaction-summary strong {
+    text-align: left;
+  }
+}

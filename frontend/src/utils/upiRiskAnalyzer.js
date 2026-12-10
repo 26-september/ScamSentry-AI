@@ -1,43 +1,76 @@
 
-const suspiciousKeywords = [
-  "cashback",
-  "winner",
-  "reward",
-  "refund",
-  "prize",
-  "lottery",
-  "bonus",
-  "claim",
-  "verify",
-  "support",
-  "kyc",
-  "gift",
-  "offer",
-];
+const suspiciousKeywordGroups = {
+  promotional: [
+    "cashback",
+    "winner",
+    "reward",
+    "prize",
+    "lottery",
+    "bonus",
+    "gift",
+    "offer",
+  ],
+
+  actionBased: [
+    "refund",
+    "claim",
+    "verify",
+    "kyc",
+  ],
+
+  impersonation: [
+    "support",
+    "helpdesk",
+    "customer",
+    "official",
+  ],
+};
 
 export function analyzeUpiRisk(upiId) {
   const normalizedId = upiId.trim().toLowerCase();
   const [username] = normalizedId.split("@");
 
-  const matchedKeywords = suspiciousKeywords.filter((keyword) =>
-    username.includes(keyword)
-  );
+  const matchedKeywords = Object.values(suspiciousKeywordGroups)
+    .flat()
+    .filter((keyword) => username.includes(keyword));
 
-  if (matchedKeywords.length > 0) {
-    return {
-      status: "KEYWORD_MATCH",
-      matchedKeywords,
-      riskLevel: "REVIEW",
-      message:
-        "Suspicious-themed keywords were detected in the username. This is only a warning signal, not proof of fraud. Verify the recipient independently.",
-    };
+  const matchedGroups = Object.entries(suspiciousKeywordGroups)
+    .filter(([, keywords]) =>
+      keywords.some((keyword) => username.includes(keyword))
+    )
+    .map(([group]) => group);
+
+  let indicatorScore = matchedGroups.length * 25;
+
+  // Additional points when multiple suspicious keywords are found.
+  if (matchedKeywords.length >= 2) {
+    indicatorScore += 10;
+  }
+
+  indicatorScore = Math.min(indicatorScore, 100);
+
+  let riskLevel = "NO INDICATOR DETECTED";
+
+  if (indicatorScore >= 60) {
+    riskLevel = "HIGH INDICATORS";
+  } else if (indicatorScore >= 25) {
+    riskLevel = "REVIEW";
   }
 
   return {
-    status: "NO_KEYWORD_MATCH",
-    matchedKeywords: [],
-    riskLevel: "NO INDICATOR DETECTED",
+    status:
+      indicatorScore > 0
+        ? "KEYWORD_MATCH"
+        : "NO_KEYWORD_MATCH",
+
+    matchedKeywords,
+    matchedGroups,
+    indicatorScore,
+    riskLevel,
+
     message:
-      "No suspicious keywords were detected in the username. This does not establish that the UPI ID or account is safe.",
+      matchedKeywords.length > 0
+        ? "Suspicious-themed keywords were detected. This score is a heuristic warning, not proof of fraud."
+        : "No suspicious keywords were detected. This does not establish that the UPI ID or account is safe.",
   };
 }

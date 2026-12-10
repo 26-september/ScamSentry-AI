@@ -1,0 +1,528 @@
+
+/* =================================
+   URL CHECKER PAGE
+================================= */
+
+.url-checker-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 30px;
+  box-sizing: border-box;
+  color: #e5e7eb;
+}
+
+.url-checker-header {
+  max-width: 1000px;
+  margin: 0 auto 30px;
+}
+
+.url-checker-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #60a5fa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.url-checker-header h1 {
+  margin: 0 0 10px;
+  color: #f8fafc;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.url-checker-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* =================================
+   MAIN CARD
+================================= */
+
+.url-checker-card {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 34px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+  color: #1e293b;
+}
+
+.url-checker-section-title {
+  margin-bottom: 28px;
+}
+
+.url-checker-section-title h2 {
+  margin: 0 0 7px;
+  color: #172033;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.url-checker-section-title p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* =================================
+   INPUT
+================================= */
+
+.url-checker-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.url-checker-field label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.url-checker-field input {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  outline: none;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+.url-checker-field input:hover {
+  border-color: #94a3b8;
+  background: #ffffff;
+}
+
+.url-checker-field input:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.11);
+}
+
+.url-checker-field input::placeholder {
+  color: #94a3b8;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.url-checker-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.url-checker-actions button {
+  min-height: 51px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.url-checker-analyze-btn {
+  flex: 1;
+  padding: 0 24px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.2);
+}
+
+.url-checker-analyze-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+.url-checker-clear-btn {
+  padding: 0 28px;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.url-checker-clear-btn:hover {
+  background: #cbd5e1;
+}
+
+.url-checker-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+
+/* =================================
+   RESULTS - UPGRADED DESIGN
+================================= */
+
+.url-checker-result {
+  margin-top: 30px;
+  padding: 28px;
+  border: 1px solid #cbd5e1;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #1e293b;
+  animation: urlResultAppear 0.3s ease;
+}
+
+.url-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.url-result-eyebrow {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.url-result-header h2 {
+  margin: 7px 0 0;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.url-risk-badge {
+  padding: 9px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.url-risk-badge.low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.url-risk-badge.medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.url-risk-badge.high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* SUMMARY */
+
+.url-result-summary {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 22px;
+  border-radius: 15px;
+  background: #f8fafc;
+}
+
+.url-score-circle {
+  width: 115px;
+  height: 115px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 7px solid #cbd5e1;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.url-checker-result.low .url-score-circle {
+  border-color: #22c55e;
+}
+
+.url-checker-result.medium .url-score-circle {
+  border-color: #f59e0b;
+}
+
+.url-checker-result.high .url-score-circle {
+  border-color: #ef4444;
+}
+
+.url-score-circle strong {
+  font-size: 27px;
+  font-weight: 850;
+}
+
+.url-score-circle span {
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.url-prediction-info span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.url-prediction-info h3 {
+  margin: 7px 0;
+  font-size: 19px;
+  font-weight: 850;
+}
+
+.url-prediction-info p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* SCORE METER */
+
+.url-score-meter {
+  height: 10px;
+  margin: 22px 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e2e8f0;
+}
+
+.url-score-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: #22c55e;
+  transition: width 0.5s ease;
+}
+
+.url-checker-result.medium .url-score-fill {
+  background: #f59e0b;
+}
+
+.url-checker-result.high .url-score-fill {
+  background: #ef4444;
+}
+
+/* DOMAIN DETAILS */
+
+.url-domain-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.url-domain-details div {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.url-domain-details span {
+  display: block;
+  margin-bottom: 8px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.url-domain-details strong {
+  display: block;
+  color: #1e293b;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* RESULT SECTIONS */
+
+.url-result-section {
+  margin-top: 25px;
+}
+
+.url-result-section h3 {
+  margin: 0 0 14px;
+  color: #1e293b;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.url-indicator-list,
+.url-recommendation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.url-indicator-item,
+.url-recommendation-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 11px;
+}
+
+.url-indicator-item {
+  border: 1px solid #fecaca;
+  background: #fff7f7;
+}
+
+.url-indicator-item span {
+  color: #dc2626;
+  font-weight: 900;
+}
+
+.url-recommendation-item {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+}
+
+.url-recommendation-item span {
+  color: #16a34a;
+  font-weight: 900;
+}
+
+.url-indicator-item p,
+.url-recommendation-item p {
+  margin: 0;
+  color: #334155;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* SECURITY WARNING */
+
+.url-result-warning {
+  margin-top: 25px;
+  padding: 17px;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  background: #fffbeb;
+}
+
+.url-result-warning strong {
+  color: #92400e;
+  font-size: 13px;
+}
+
+.url-result-warning p {
+  margin: 8px 0 0;
+  color: #78350f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@keyframes urlResultAppear {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =================================
+   DISCLAIMER
+================================= */
+
+.url-checker-disclaimer {
+  margin: 22px 0 0;
+  padding: 14px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+  .url-checker-page {
+    padding: 24px 16px;
+  }
+
+  .url-checker-header h1 {
+    font-size: 27px;
+  }
+
+  .url-checker-card {
+    padding: 25px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .url-checker-page {
+    padding: 20px 12px;
+  }
+
+  .url-checker-header h1 {
+    font-size: 24px;
+  }
+
+  .url-checker-card {
+    padding: 21px 15px;
+  }
+
+  .url-checker-actions {
+    flex-direction: column;
+  }
+
+  .url-checker-actions button {
+    width: 100%;
+  }
+
+  .url-checker-result {
+    padding: 20px 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .url-checker-result {
+    padding: 20px 15px;
+  }
+
+  .url-result-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .url-result-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .url-domain-details {
+    grid-template-columns: 1fr;
+  }
+
+  .url-score-circle {
+    width: 100px;
+    height: 100px;
+  }
+}

@@ -1,0 +1,444 @@
+
+/* =================================
+   TRANSACTION ANALYZER PAGE
+================================= */
+
+.transaction-analyzer-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 30px;
+  box-sizing: border-box;
+  color: #e5e7eb;
+}
+
+.transaction-header {
+  max-width: 1000px;
+  margin: 0 auto 30px;
+}
+
+.transaction-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #60a5fa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.transaction-header h1 {
+  margin: 0 0 10px;
+  color: #f8fafc;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.transaction-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* =================================
+   MAIN CARD
+================================= */
+
+.transaction-card {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 34px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+  color: #1e293b;
+}
+
+.transaction-section-title {
+  margin-bottom: 28px;
+}
+
+.transaction-section-title h2 {
+  margin: 0 0 7px;
+  color: #172033;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.transaction-section-title p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* =================================
+   FORM GRID
+================================= */
+
+.transaction-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.transaction-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.transaction-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.transaction-field label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.transaction-field input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 15px;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  outline: none;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+.transaction-field input:hover {
+  border-color: #94a3b8;
+  background: #ffffff;
+}
+
+.transaction-field input:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.11);
+}
+
+.transaction-field input::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+.transaction-field small {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =================================
+   ACTION BUTTONS
+================================= */
+
+.transaction-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.transaction-actions button {
+  min-height: 51px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.transaction-analyze-btn {
+  flex: 1;
+  padding: 0 24px;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #ffffff;
+  box-shadow: 0 5px 14px rgba(22, 163, 74, 0.2);
+}
+
+.transaction-analyze-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(22, 163, 74, 0.25);
+}
+
+.transaction-clear-btn {
+  padding: 0 28px;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.transaction-clear-btn:hover {
+  background: #cbd5e1;
+}
+
+.transaction-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* =================================
+   RESULT CARD
+================================= */
+
+.transaction-result {
+  margin-top: 30px;
+  padding: 28px;
+  border: 1px solid #e2e8f0;
+  border-radius: 17px;
+  animation: resultAppear 0.35s ease;
+}
+
+@keyframes resultAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.transaction-result.high {
+  background: #fff1f2;
+  border-color: #fda4af;
+  color: #991b1b;
+}
+
+.transaction-result.medium {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+.transaction-result.low {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #166534;
+}
+
+.transaction-result.invalid {
+  background: #fff1f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+/* =================================
+   RESULT HEADING
+================================= */
+
+.result-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.result-label {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+  opacity: 0.75;
+}
+
+.result-heading h2 {
+  margin: 0 0 7px;
+  font-size: 28px;
+  font-weight: 850;
+}
+
+.result-heading p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.risk-score-circle {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 100px;
+  height: 100px;
+  border: 4px solid currentColor;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.risk-score-circle strong {
+  font-size: 22px;
+  font-weight: 850;
+}
+
+/* =================================
+   PROBABILITY METER
+================================= */
+
+.result-description {
+  margin: 24px 0 13px;
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.risk-meter {
+  width: 100%;
+  height: 12px;
+  margin: 14px 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(100, 116, 139, 0.2);
+}
+
+.risk-meter-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: currentColor;
+  transition: width 0.7s ease;
+}
+
+.transaction-result > p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =================================
+   INDICATORS & RECOMMENDATIONS
+================================= */
+
+.result-subsection {
+  margin-top: 27px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(100, 116, 139, 0.22);
+}
+
+.result-subsection h3 {
+  margin: 0 0 15px;
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.transaction-indicator,
+.transaction-recommendation {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 11px 0;
+  padding: 14px 15px;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.transaction-indicator span,
+.transaction-recommendation span {
+  flex-shrink: 0;
+  font-weight: 850;
+}
+
+.transaction-indicator p,
+.transaction-recommendation p {
+  margin: 0;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =================================
+   DISCLAIMER
+================================= */
+
+.transaction-disclaimer {
+  margin: 21px 0 0;
+  padding: 14px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+  .transaction-analyzer-page {
+    padding: 24px 16px;
+  }
+
+  .transaction-header h1 {
+    font-size: 27px;
+  }
+
+  .transaction-card {
+    padding: 25px 20px;
+  }
+
+  .transaction-form-grid {
+    grid-template-columns: 1fr;
+    gap: 21px;
+  }
+
+  .transaction-field.full-width {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .transaction-analyzer-page {
+    padding: 20px 12px;
+  }
+
+  .transaction-header h1 {
+    font-size: 24px;
+  }
+
+  .transaction-card {
+    padding: 21px 15px;
+    border-radius: 15px;
+  }
+
+  .transaction-actions {
+    flex-direction: column;
+  }
+
+  .transaction-actions button {
+    width: 100%;
+  }
+
+  .result-heading {
+    align-items: flex-start;
+  }
+
+  .result-heading h2 {
+    font-size: 23px;
+  }
+
+  .risk-score-circle {
+    width: 78px;
+    height: 78px;
+  }
+
+  .risk-score-circle strong {
+    font-size: 18px;
+  }
+
+  .transaction-result {
+    padding: 20px 15px;
+  }
+}

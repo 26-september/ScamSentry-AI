@@ -2,42 +2,89 @@ import { analyzeUpiRisk } from "../utils/upiRiskAnalyzer";
 import { useState } from "react";
 import { validateUpiId } from "../utils/upiValidator";
 import upiDatabase from "../data/upiDatabase";
+import { saveScanHistory } from "../utils/scanHistory";
+import "./UpiChecker.css";
 
 export default function UpiChecker() {
   const [upiId, setUpiId] = useState("");
-  const [result, setResult] = useState(null);
+const [result, setResult] = useState(null);
+const [loading, setLoading] = useState(false);
 
-  const handleCheck = () => {
-    const cleanedId = upiId.trim();
+  const handleCheck = async () => {{
+    setResult(null);
+  }
+  const cleanedId = upiId.trim();
 
-    if (!cleanedId) return;
+  if (!cleanedId) return;
 
-    const formatResult = validateUpiId(cleanedId);
+  const formatResult = validateUpiId(cleanedId);
 
-    if (!formatResult.valid) {
-      setResult({
-        ...formatResult,
-        databaseStatus: "INVALID_FORMAT",
-        riskScore: null,
-        reports: 0,
-        databaseMessage: "Please enter a valid UPI ID format.",
-      });
-      return;
-    }
+  if (!formatResult.valid) {
+    setResult({
+      ...formatResult,
+      formatMessage: formatResult.message,
+      databaseStatus: "INVALID_FORMAT",
+      riskScore: null,
+      reports: 0,
+      databaseMessage: "Please enter a valid UPI ID format.",
+    });
+    return;
+  }
 
+  setLoading(true);
+  setResult(null);
+
+  try {
     const riskAnalysis = analyzeUpiRisk(cleanedId);
 
-setResult({
-  ...formatResult,
-  ...riskAnalysis,
-  upiId: cleanedId,
-  databaseStatus: "NOT_FOUND",
-  riskScore: null,
-  reports: 0,
-  databaseMessage:
-    "No individual fraud record was found. This does not mean the account is safe.",
-});
-  };
+    const response = await fetch(
+      `http://127.0.0.1:8001/lookup/upi?upi_id=${encodeURIComponent(cleanedId)}`
+    );
+
+    if (!response.ok) {
+      throw new Error(`API request failed: ${response.status}`);
+    }
+
+    const databaseResult = await response.json();
+
+    setResult({
+      ...formatResult,
+      ...riskAnalysis,
+
+      upiId: cleanedId,
+      formatMessage: formatResult.message,
+      riskMessage: riskAnalysis.message,
+
+      databaseStatus: databaseResult.status,
+      databaseMessage: databaseResult.message,
+
+      riskScore: null,
+      reports: null,
+
+      transactionData: databaseResult,
+    });
+  } catch (error) {
+    console.error("UPI database lookup error:", error);
+
+    setResult({
+      ...formatResult,
+      ...analyzeUpiRisk(cleanedId),
+
+      upiId: cleanedId,
+      formatMessage: formatResult.message,
+      riskMessage: analyzeUpiRisk(cleanedId).message,
+
+      databaseStatus: "API_ERROR",
+      databaseMessage:
+        "Unable to connect to the UPI database. Please check whether the backend is running.",
+      riskScore: null,
+      reports: null,
+      transactionData: null,
+    });
+  } finally {
+    setLoading(false);
+  }
+};
 
   const handleClear = () => {
     setUpiId("");
@@ -54,6 +101,32 @@ setResult({
           description:
             "No matching individual UPI account record is available.",
         };
+      case "FOUND_IN_DATASET":
+  return {
+    title: "Found in Dataset",
+    color: "#22c55e",
+    background: "rgba(34, 197, 94, 0.12)",
+    description:
+      "This UPI ID appears in the local transaction dataset. This is not bank verification.",
+  };
+
+case "NOT_FOUND_IN_DATASET":
+  return {
+    title: "Not Found in Dataset",
+    color: "#94a3b8",
+    background: "rgba(148, 163, 184, 0.12)",
+    description:
+      "No matching UPI ID was found in the local transaction dataset.",
+  };
+
+case "API_ERROR":
+  return {
+    title: "Backend Connection Failed",
+    color: "#f59e0b",
+    background: "rgba(245, 158, 11, 0.12)",
+    description:
+      "Unable to connect to the ScamSentry AI backend. Your UPI ID could not be checked against the local transaction dataset. Please start the backend server and try again.",
+  };
 
       case "INVALID_FORMAT":
         return {
@@ -94,9 +167,12 @@ setResult({
           }}
         />
 
-        <button onClick={handleCheck} disabled={!upiId.trim()}>
-          Check UPI ID
-        </button>
+        <button
+  onClick={handleCheck}
+  disabled={!upiId.trim() || loading}
+>
+  {loading ? "Checking..." : "Check UPI ID"}
+</button>
 
         <button onClick={handleClear} className="clear-btn">
           Clear
@@ -113,7 +189,7 @@ setResult({
                 ? "✓ Valid UPI Format"
                 : "✕ Invalid UPI Format"}
             </h3>
-            <p>{result.message}</p>
+            <p>{result.formatMessage || result.message}</p>
           </div>
 
           {/* VALID UPI RESULTS */}
@@ -154,7 +230,7 @@ setResult({
 <div className="upi-details-card">
   <h3>Suspicious Keyword Analysis</h3>
 
-  <p>{result.message}</p>
+  <p>{result.riskMessage || result.message}</p>
 
   {(result.matchedKeywords || []).length > 0 && (
     <div>
@@ -204,35 +280,129 @@ setResult({
                 <p>{result.databaseMessage}</p>
 
                 <div className="upi-score-section">
-                  <div className="upi-score-header">
-                    <span>Individual Account Risk Score</span>
-                    <strong>N/A</strong>
-                  </div>
+  <div className="upi-score-header">
+    <span>Recorded Transactions in Dataset</span>
+    <strong>
+      {result.transactionData?.record_count ?? 0}
+    </strong>
+  </div>
 
-                  <div className="upi-score-scale">
-                    <span>Low</span>
-                    <span>Medium</span>
-                    <span>High</span>
-                  </div>
-                </div>
+  <p>
+    Number of transaction records associated with this UPI ID
+    in the local dataset.
+  </p>
+
+  <p>
+    This is transaction history information, not a fraud score.
+  </p>
+</div>
 
                 <div className="upi-report-card">
   <div className="upi-report-number">
-    {result.databaseStatus === "NOT_FOUND" ? "N/A" : result.reports ?? "N/A"}
+    {result.databaseStatus === "FOUND_IN_DATASET"
+      ? result.transactionData?.transaction_summary?.successful ?? 0
+      : 0}
   </div>
 
   <div>
-    <strong>Individual Account Reports</strong>
+    <strong>Successful Transactions</strong>
     <p>
-      {result.databaseStatus === "NOT_FOUND"
-        ? "No matching individual account record was found. Report count is unavailable."
-        : result.reports > 0
-        ? "Reports recorded in the available database."
-        : "No verified account-specific report count is available."}
+      Transactions marked SUCCESS in the local dataset.
+    </p>
+  </div>
+
+  <div className="upi-report-number">
+    {result.databaseStatus === "FOUND_IN_DATASET"
+      ? result.transactionData?.transaction_summary?.failed ?? 0
+      : 0}
+  </div>
+
+  <div>
+    <strong>Failed Transactions</strong>
+    <p>
+      Transactions marked FAILED in the local dataset.
     </p>
   </div>
 </div>
 </div>
+{/* LOCAL TRANSACTION DATABASE RESULTS */}
+{result.transactionData && (
+  <div className="upi-details-card">
+    <h3>UPI Transaction Database Results</h3>
+
+    <div className="upi-detail-row">
+      <span>Dataset Match</span>
+      <strong>
+        {result.transactionData.found
+          ? "Found"
+          : "Not Found"}
+      </strong>
+    </div>
+
+    <div className="upi-detail-row">
+      <span>Recorded Transactions</span>
+      <strong>{result.transactionData.record_count}</strong>
+    </div>
+
+    {result.transactionData.found && (
+      <>
+        <div className="upi-detail-row">
+          <span>Successful Transactions</span>
+          <strong>
+            {result.transactionData.transaction_summary.successful}
+          </strong>
+        </div>
+
+        <div className="upi-detail-row">
+          <span>Failed Transactions</span>
+          <strong>
+            {result.transactionData.transaction_summary.failed}
+          </strong>
+        </div>
+
+        <h3 className="upi-transaction-heading">
+  Transaction History
+</h3>
+
+        {result.transactionData.records.map((record, index) => (
+  <div
+    className="upi-transaction-item"
+    key={`${record.transactionId}-${index}`}
+  >
+    <div className="upi-transaction-left">
+      <div className="upi-transaction-icon">
+        {record.status === "SUCCESS" ? "✓" : "!"}
+      </div>
+
+      <div className="upi-transaction-info">
+        <strong>{record.name}</strong>
+        <span>{record.role} · {record.timestamp}</span>
+        <small>Transaction ID: {record.transactionId}</small>
+      </div>
+    </div>
+
+    <div className="upi-transaction-right">
+      <strong>₹{Number(record.amount).toFixed(2)}</strong>
+
+      <span
+        className={`upi-transaction-status ${
+          record.status === "SUCCESS" ? "success" : "failed"
+        }`}
+      >
+        {record.status}
+      </span>
+    </div>
+  </div>
+))}
+      </>
+    )}
+
+    <p>
+      <strong>Dataset notice:</strong>{" "}
+      {result.transactionData.warning}
+    </p>
+  </div>
+)}
               {/* SCAM INTELLIGENCE */}
               <div className="upi-intelligence-section">
                 <div className="upi-intelligence-header">
@@ -254,9 +424,13 @@ setResult({
                         {scam.category}
                       </span>
 
-                      <span className="upi-intelligence-risk">
-                        {scam.riskLevel}
-                      </span>
+                      <span
+  className={`upi-intelligence-risk ${String(
+    scam.riskLevel
+  ).toLowerCase()}`}
+>
+  {scam.riskLevel}
+</span>
                     </div>
 
                     <h3>{scam.title}</h3>

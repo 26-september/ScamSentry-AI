@@ -1,4 +1,4 @@
-
+import { saveScanHistory } from "./utils/scanHistory";
 import { useRef, useState, useEffect } from "react";
 import { Html5Qrcode } from "html5-qrcode";
 import jsQR from "jsqr";
@@ -816,7 +816,7 @@ function QRScanner() {
   formData.append("file", imageFile);
 
   const response = await fetch(
-    "http://127.0.0.1:8000/analyze/qr-image",
+    "http://127.0.0.1:8001/analyze/qr-image",
     {
       method: "POST",
       body: formData
@@ -914,6 +914,15 @@ qrResult.mlAnalysis = {
     }
 
     setResult(qrResult);
+
+saveScanHistory({
+  module: "QR Scanner",
+  category: qrResult.category,
+  result: qrResult.type,
+  riskLevel: getFinalAssessment(qrResult).status,
+  riskScore: qrResult.score,
+  prediction: qrResult.mlAnalysis?.predicted_class || "Not available"
+});
 
   } catch (err) {
     console.error("QR scanner error:", err);
@@ -1033,8 +1042,18 @@ async (decodedText) => {
     };
   }
 
-  setResult(qrResult);
-  setLoading(false);
+setResult(qrResult);
+
+saveScanHistory({
+  module: "QR Scanner",
+  category: qrResult.category,
+  result: qrResult.type,
+  riskLevel: getFinalAssessment(qrResult).status,
+  riskScore: qrResult.score,
+  prediction: qrResult.mlAnalysis?.predicted_class || "Not available"
+});
+
+setLoading(false);
 
   try {
     await scanner.stop();

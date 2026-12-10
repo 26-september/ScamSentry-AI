@@ -1,0 +1,894 @@
+
+/* =========================================
+   SCAMSENTRY AI - UPI CHECKER
+========================================= */
+
+.upi-checker {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px;
+  color: #172554;
+  font-family: inherit;
+}
+
+/* HEADER */
+
+.upi-checker-header {
+  margin-bottom: 28px;
+}
+
+.upi-checker-header h2 {
+  font-size: 28px;
+  font-weight: 750;
+  color: #123b70;
+  margin-bottom: 8px;
+}
+
+.upi-checker-header p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* INPUT AREA */
+
+.upi-input-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.upi-input-group input {
+  flex: 1;
+  min-width: 220px;
+  padding: 14px 16px;
+  border: 1px solid #cbdff5;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #172554;
+  outline: none;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.upi-input-group input:focus {
+  border-color: #2583df;
+  box-shadow: 0 0 0 3px rgba(37, 131, 223, 0.12);
+}
+
+.upi-input-group button {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #1769aa;
+  color: white;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.upi-input-group button:hover:not(:disabled) {
+  background: #10558e;
+  transform: translateY(-1px);
+}
+
+.upi-input-group button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.upi-input-group .clear-btn {
+  background: #e8f1fa;
+  color: #24527d;
+}
+
+.upi-input-group .clear-btn:hover {
+  background: #d7e8f8;
+}
+
+/* RESULTS */
+
+.upi-result {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* COMMON CARDS */
+
+.upi-format-section,
+.upi-details-card,
+.upi-risk-card,
+.upi-safety-notice {
+  background: #ffffff;
+  border: 1px solid #dce9f6;
+  border-radius: 15px;
+  padding: 22px;
+  box-shadow: 0 4px 16px rgba(25, 70, 120, 0.045);
+}
+
+.upi-details-card h3,
+.upi-intelligence-header h2 {
+  color: #164b80;
+  font-size: 19px;
+  margin-bottom: 16px;
+}
+
+/* FORMAT RESULT */
+
+.upi-format-section h3 {
+  color: #15945a;
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.upi-result.invalid .upi-format-section h3 {
+  color: #dc3838;
+}
+
+.upi-format-section p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* UPI DETAILS */
+
+.upi-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf2f8;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.upi-detail-row:last-child {
+  border-bottom: none;
+}
+
+.upi-detail-row strong {
+  color: #1e3a5f;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.upi-detail-row p {
+  margin: 5px 0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* RISK / DATABASE STATUS */
+
+.upi-risk-card {
+  border-width: 1px;
+}
+
+.upi-risk-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 14px;
+}
+
+.upi-risk-label {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.2px;
+  color: #64748b;
+}
+
+.upi-risk-heading h2 {
+  margin: 7px 0;
+  font-size: 25px;
+}
+
+.upi-risk-badge {
+  padding: 7px 12px;
+  border: 1px solid;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.upi-risk-card > p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* SCORE SECTION */
+
+.upi-score-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #e5edf6;
+}
+
+.upi-score-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #526b86;
+  font-size: 13px;
+}
+
+.upi-score-header strong {
+  color: #64748b;
+}
+
+.upi-score-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 13px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* REPORT CARD */
+
+.upi-report-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 11px;
+  background: #f2f7fc;
+}
+
+.upi-report-number {
+  font-size: 25px;
+  font-weight: 800;
+  color: #54718f;
+}
+
+.upi-report-card strong {
+  color: #23476c;
+  font-size: 14px;
+}
+
+.upi-report-card p {
+  color: #71849a;
+  font-size: 12px;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+/* TRANSACTION RESULTS */
+
+.upi-details-card h4 {
+  color: #164b80;
+  margin: 22px 0 10px;
+  font-size: 15px;
+}
+
+.upi-details-card > p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* KEYWORD LIST */
+
+.upi-details-card ul {
+  padding-left: 22px;
+  color: #526b86;
+  line-height: 1.8;
+}
+
+/* INTELLIGENCE */
+
+.upi-intelligence-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.upi-intelligence-header {
+  margin-bottom: 4px;
+}
+
+.upi-intelligence-header h2 {
+  margin-bottom: 8px;
+}
+
+.upi-intelligence-header p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.upi-intelligence-card {
+  background: #ffffff;
+  border: 1px solid #dce9f6;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 4px 16px rgba(25, 70, 120, 0.04);
+}
+
+.upi-intelligence-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.upi-intelligence-category {
+  color: #28649c;
+  background: #eaf4ff;
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.upi-intelligence-risk {
+  color: #d97706;
+  background: #fff5e5;
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.upi-intelligence-card h3 {
+  color: #1e4771;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.upi-intelligence-card p,
+.upi-intelligence-card li {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.upi-intelligence-card h4 {
+  color: #28577f;
+  margin: 17px 0 8px;
+  font-size: 14px;
+}
+
+.upi-intelligence-card ul {
+  padding-left: 21px;
+}
+
+/* RECOMMENDED ACTION */
+
+.upi-recommended-action {
+  margin-top: 17px;
+  padding: 15px;
+  background: #eff7ff;
+  border-left: 4px solid #4295df;
+  border-radius: 7px;
+}
+
+.upi-recommended-action strong {
+  color: #215c91;
+  font-size: 13px;
+}
+
+.upi-recommended-action p {
+  margin-top: 6px;
+}
+
+/* SOURCE */
+
+.upi-intelligence-source {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #e5edf6;
+}
+
+.upi-intelligence-source strong {
+  color: #315b81;
+  font-size: 13px;
+}
+
+.upi-intelligence-source p {
+  margin: 0;
+}
+
+.upi-intelligence-source a {
+  color: #1476c5;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.upi-intelligence-source a:hover {
+  text-decoration: underline;
+}
+
+.upi-intelligence-source small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* SAFETY NOTICE */
+
+.upi-safety-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  background: #edf7ff;
+  border-color: #c8e3fa;
+}
+
+.upi-safety-notice span {
+  font-size: 22px;
+}
+
+.upi-safety-notice p {
+  color: #42617f;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .upi-checker {
+    padding: 16px;
+  }
+
+  .upi-checker-header h2 {
+    font-size: 23px;
+  }
+
+  .upi-input-group {
+    flex-direction: column;
+  }
+
+  .upi-input-group input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .upi-input-group button {
+    width: 100%;
+  }
+
+  .upi-format-section,
+  .upi-details-card,
+  .upi-risk-card,
+  .upi-intelligence-card,
+  .upi-safety-notice {
+    padding: 17px;
+  }
+
+  .upi-risk-heading h2 {
+    font-size: 21px;
+  }
+
+  .upi-detail-row {
+    gap: 10px;
+    font-size: 12px;
+  }
+}
+/* Fix valid UPI format card */
+.upi-format-result,
+.upi-validation-card,
+.upi-status-card {
+  background: #1c2b43 !important;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 18px;
+  color: #eaf2ff;
+}
+
+.upi-format-result p,
+.upi-validation-card p,
+.upi-status-card p {
+  color: #b8c9df !important;
+}
+/* UPI FORMAT RESULT - DARK THEME FIX */
+.upi-format-section {
+  background: #1c2b43 !important;
+  border: 1px solid #334967 !important;
+  border-radius: 18px;
+  padding: 20px;
+  color: #eaf2ff !important;
+}
+
+.upi-format-section h3 {
+  color: #22c55e !important;
+  margin-bottom: 12px;
+}
+
+.upi-format-section p {
+  color: #c4d3e5 !important;
+  line-height: 1.6;
+}
+/* Transaction Summary Layout */
+.upi-report-card {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  background: #192b42;
+  border: 1px solid #2c405b;
+  border-radius: 18px;
+}
+
+.upi-report-number {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #203c55;
+  color: #60a5fa;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.upi-report-card strong {
+  color: #eaf2ff;
+  font-size: 15px;
+}
+
+.upi-report-card p {
+  color: #a9bdd5;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+@media (max-width: 650px) {
+  .upi-report-card {
+    grid-template-columns: 58px minmax(0, 1fr);
+  }
+}
+/* Transaction History Cards */
+.upi-transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 18px;
+  margin: 12px 0;
+  background: #192b42;
+  border: 1px solid #30445f;
+  border-radius: 16px;
+}
+
+.upi-transaction-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.upi-transaction-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #263d58;
+  color: #60a5fa;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.upi-transaction-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.upi-transaction-info strong,
+.upi-transaction-right strong {
+  color: #eaf2ff;
+}
+
+.upi-transaction-info span,
+.upi-transaction-info small {
+  color: #a9bdd5;
+  overflow-wrap: anywhere;
+}
+
+.upi-transaction-info small {
+  font-size: 11px;
+}
+
+.upi-transaction-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.upi-transaction-status {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.upi-transaction-status.success {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.13);
+}
+
+.upi-transaction-status.failed {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.13);
+}
+
+@media (max-width: 600px) {
+  .upi-transaction-item {
+    align-items: flex-start;
+  }
+
+  .upi-transaction-info small {
+    max-width: 180px;
+  }
+}
+.upi-transaction-heading {
+  color: #eaf2ff !important;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+/* SCAM INTELLIGENCE SECTION */
+
+.upi-intelligence-section {
+  margin-top: 30px;
+}
+
+.upi-intelligence-header {
+  margin-bottom: 22px;
+}
+
+.upi-intelligence-header h2 {
+  color: #eaf2ff;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.upi-intelligence-header p {
+  color: #a9bdd5;
+  line-height: 1.7;
+}
+
+.upi-intelligence-card {
+  background: #192b42;
+  border: 1px solid #30445f;
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 20px;
+  transition: border-color 0.2s ease;
+}
+
+.upi-intelligence-card:hover {
+  border-color: #4b83c5;
+}
+
+.upi-intelligence-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.upi-intelligence-category {
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.12);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.upi-intelligence-risk {
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.upi-intelligence-risk.high {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.upi-intelligence-risk.medium {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.15);
+}
+
+.upi-intelligence-risk.low {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.15);
+}
+
+.upi-intelligence-card h3 {
+  color: #eaf2ff;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.upi-intelligence-card p {
+  color: #b8c9df;
+  line-height: 1.7;
+}
+
+.upi-intelligence-card h4 {
+  color: #60a5fa;
+  margin: 20px 0 10px;
+}
+
+.upi-intelligence-card ul {
+  padding-left: 22px;
+}
+
+.upi-intelligence-card li {
+  color: #b8c9df;
+  line-height: 1.8;
+  margin-bottom: 5px;
+}
+
+.upi-recommended-action {
+  background: #102b3d;
+  border-left: 4px solid #3b82f6;
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 20px;
+}
+
+.upi-recommended-action strong {
+  color: #60a5fa;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.upi-intelligence-source {
+  border-top: 1px solid #30445f;
+  margin-top: 20px;
+  padding-top: 18px;
+}
+
+.upi-intelligence-source strong {
+  color: #eaf2ff;
+}
+
+.upi-intelligence-source a {
+  display: inline-block;
+  color: #60a5fa;
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 12px;
+}
+
+.upi-intelligence-source a:hover {
+  color: #93c5fd;
+  text-decoration: underline;
+}
+
+.upi-intelligence-source small {
+  display: block;
+  color: #91a8c3;
+  margin-top: 10px;
+}
+
+.upi-safety-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #172c43;
+  border: 1px solid #36516d;
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 24px;
+}
+
+.upi-safety-notice span {
+  font-size: 24px;
+}
+
+.upi-safety-notice p {
+  color: #b8c9df;
+  line-height: 1.7;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .upi-intelligence-card {
+    padding: 17px;
+  }
+
+  .upi-intelligence-header h2 {
+    font-size: 20px;
+  }
+}
+/* UPI CHECKER - MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+  .upi-checker {
+    padding: 16px;
+  }
+
+  .upi-result {
+    padding: 14px;
+  }
+
+  .upi-details-card,
+  .upi-risk-card,
+  .upi-intelligence-card {
+    padding: 16px;
+  }
+
+  .upi-detail-row {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .upi-detail-row strong {
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+
+  .upi-risk-heading {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .upi-transaction-item {
+    flex-wrap: wrap;
+  }
+
+  .upi-transaction-left {
+    width: 100%;
+  }
+
+  .upi-transaction-right {
+    margin-left: 56px;
+    align-items: flex-start;
+  }
+
+  .upi-report-card {
+    grid-template-columns: 58px minmax(0, 1fr);
+  }
+
+  .upi-intelligence-top {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .upi-checker h1 {
+    font-size: 24px;
+  }
+
+  .upi-format-section h3 {
+    font-size: 18px;
+  }
+
+  .upi-intelligence-header h2 {
+    font-size: 19px;
+  }
+
+  .upi-transaction-info small {
+    word-break: break-all;
+  }
+}
