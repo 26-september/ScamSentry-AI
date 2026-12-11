@@ -9,17 +9,32 @@ function ScanHistory() {
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-    setHistory(getScanHistory());
-  }, []);
+  let active = true;
 
-  function handleClear() {
-    if (!window.confirm("Are you sure you want to clear all scan history?")) {
-      return;
+  getScanHistory().then((records) => {
+    if (active) {
+      setHistory(records);
     }
+  });
 
-    clearScanHistory();
-    setHistory([]);
+  return () => {
+    active = false;
+  };
+}, []);
+
+  async function handleClear() {
+  if (!window.confirm("Are you sure you want to clear all scan history?")) {
+    return;
   }
+
+  const success = await clearScanHistory();
+
+  if (success) {
+    setHistory([]);
+  } else {
+    alert("Unable to clear scan history. Please try again.");
+  }
+}
 
   const filteredHistory = history.filter((scan) =>
     `${scan.module} ${scan.category} ${scan.result} ${scan.riskLevel}`

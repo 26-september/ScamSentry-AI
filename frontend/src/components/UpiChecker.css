@@ -892,3 +892,122 @@
     word-break: break-all;
   }
 }
+/* INVALID UPI RESULT */
+
+.upi-invalid-state {
+  background: linear-gradient(145deg, #192b42, #17263a);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 18px;
+  padding: 28px;
+}
+
+.upi-invalid-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.14);
+  color: #f87171;
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.upi-invalid-label {
+  color: #f87171;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.upi-invalid-content h2 {
+  color: #f1f5f9;
+  font-size: 25px;
+  margin: 9px 0;
+}
+
+.upi-invalid-content p {
+  color: #b8c9df;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.upi-invalid-details {
+  margin-top: 22px;
+  padding: 17px;
+  background: rgba(239, 68, 68, 0.07);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  border-radius: 12px;
+}
+
+.upi-invalid-details strong {
+  color: #fca5a5;
+  font-size: 14px;
+}
+
+.upi-invalid-details p {
+  color: #b8c9df;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 7px;
+}
+
+.upi-invalid-entered {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 15px;
+  background: #20364f;
+  border: 1px solid #344c68;
+  border-radius: 11px;
+}
+
+.upi-invalid-entered span {
+  color: #91a8c3;
+  font-size: 12px;
+}
+
+.upi-invalid-entered strong {
+  color: #eaf2ff;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.upi-invalid-action {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px 18px;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  border-radius: 10px;
+  background: #a92f3b;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.upi-invalid-action:hover {
+  background: #c43b48;
+  transform: translateY(-1px);
+}
+
+.upi-invalid-footnote {
+  margin-top: 15px;
+  color: #91a8c3;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .upi-invalid-state {
+    padding: 19px;
+  }
+
+  .upi-invalid-content h2 {
+    font-size: 22px;
+  }
+}

@@ -207,14 +207,51 @@ case "API_ERROR":
       {result && (
         <div className={`upi-result ${result.valid ? "valid" : "invalid"}`}>
           {/* FORMAT RESULT */}
-          <div className="upi-format-section">
-            <h3>
-              {result.valid
-                ? "✓ Valid UPI Format"
-                : "✕ Invalid UPI Format"}
-            </h3>
-            <p>{result.formatMessage || result.message}</p>
-          </div>
+          {/* FORMAT RESULT */}
+{result.valid ? (
+  <div className="upi-format-section">
+    <h3>✓ Valid UPI Format</h3>
+    <p>{result.formatMessage || result.message}</p>
+  </div>
+) : (
+  <div className="upi-invalid-state">
+    <div className="upi-invalid-icon">!</div>
+
+    <div className="upi-invalid-content">
+      <span className="upi-invalid-label">UPI VALIDATION FAILED</span>
+      <h2>Invalid UPI ID</h2>
+      <p>
+        {result.formatMessage || result.message}
+      </p>
+    </div>
+
+    <div className="upi-invalid-details">
+      <strong>Why was this rejected?</strong>
+      <p>
+        The entered UPI ID does not match the required format.
+        Please check the username and UPI handle.
+      </p>
+    </div>
+
+    <div className="upi-invalid-entered">
+      <span>Entered UPI ID</span>
+      <strong>{upiId.trim()}</strong>
+    </div>
+
+    <button
+      type="button"
+      className="upi-invalid-action"
+      onClick={handleClear}
+    >
+      Try Another UPI ID
+    </button>
+
+    <p className="upi-invalid-footnote">
+      This is a format validation result. No bank account
+      verification has been performed.
+    </p>
+  </div>
+)}
 
           {/* VALID UPI RESULTS */}
           {result.valid && (

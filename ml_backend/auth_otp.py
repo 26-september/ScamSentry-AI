@@ -1,7 +1,8 @@
-
+﻿
 import os
 import re
 import sqlite3
+import json
 import secrets
 import hashlib
 from pathlib import Path
@@ -865,3 +866,113 @@ def update_my_profile(
         "message": "Profile updated successfully.",
         "user": dict(updated_user)
     }
+
+
+# ---------------- USER SCAN HISTORY ----------------
+
+def initialize_scan_history_database():
+    with get_connection() as connection:
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS scan_history (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                scan_data TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES users(id)
+            )
+        """)
+
+        connection.execute("""
+            CREATE INDEX IF NOT EXISTS idx_scan_history_user
+            ON scan_history(user_id, id)
+        """)
+
+
+initialize_scan_history_database()
+
+
+@router.post("/scan-history")
+def save_user_scan(
+    data: dict,
+    current_user: dict = Depends(get_current_user)
+):
+    if not isinstance(data, dict) or not data.get("module"):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid scan history record."
+        )
+
+    created_at = datetime.now(timezone.utc).isoformat()
+
+    with get_connection() as connection:
+        cursor = connection.execute(
+            """
+            INSERT INTO scan_history (user_id, scan_data, created_at)
+            VALUES (?, ?, ?)
+            """,
+            (
+                current_user["id"],
+                json.dumps(data),
+                created_at
+            )
+        )
+
+        scan_id = cursor.lastrowid
+
+    return {
+        "success": True,
+        "scan": {
+            **data,
+            "id": scan_id,
+            "timestamp": created_at
+        }
+    }
+
+
+@router.get("/scan-history")
+def get_user_scan_history(
+    current_user: dict = Depends(get_current_user)
+):
+    with get_connection() as connection:
+        records = connection.execute(
+            """
+            SELECT id, scan_data, created_at
+            FROM scan_history
+            WHERE user_id = ?
+            ORDER BY id DESC
+            LIMIT 500
+            """,
+            (current_user["id"],)
+        ).fetchall()
+
+    scans = []
+
+    for record in records:
+        scan = json.loads(record["scan_data"])
+        scan["id"] = record["id"]
+        scan["timestamp"] = record["created_at"]
+        scans.append(scan)
+
+    return {
+        "success": True,
+        "history": scans
+    }
+
+
+@router.delete("/scan-history")
+def clear_user_scan_history(
+    current_user: dict = Depends(get_current_user)
+):
+    with get_connection() as connection:
+        cursor = connection.execute(
+            "DELETE FROM scan_history WHERE user_id = ?",
+            (current_user["id"],)
+        )
+
+    return {
+        "success": True,
+        "deleted": cursor.rowcount
+    }
+
+
+

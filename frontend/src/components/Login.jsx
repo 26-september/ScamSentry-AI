@@ -46,48 +46,123 @@ export default function Login({ onLogin, onRegister }) {
     }
   };
 
+  
   return (
     <div className="login-page">
-      <div className="login-card">
-        <h1>ScamSentry AI</h1>
-        <h2>Welcome Back</h2>
-        <p className="login-subtitle">
-          Sign in to access your security dashboard.
-        </p>
+      <div className="login-shell">
 
-        <form onSubmit={handleSubmit}>
-          <label>Email Address</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your email"
-            required
-          />
+        <section className="login-brand-panel">
+          <div className="login-brand">
+            <div className="login-brand-icon">
+              <span>✦</span>
+            </div>
+            <div>
+              <h1>ScamSentry <span>AI</span></h1>
+              <p>INTELLIGENT FRAUD PROTECTION</p>
+            </div>
+          </div>
 
-          <label>Password</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter your password"
-            required
-          />
+          <div className="login-brand-content">
+            <div className="login-status">
+              <span className="login-status-dot"></span>
+              YOUR DIGITAL SAFETY STARTS HERE
+            </div>
 
-          {error && <p className="login-error">{error}</p>}
+            <h2>
+              Stay Ahead of
+              <span> Digital Threats.</span>
+            </h2>
 
-          <button type="submit" disabled={loading}>
-            {loading ? "Signing in..." : "Login"}
-          </button>
-        </form>
+            <p>
+              Detect suspicious messages, analyze transactions
+              and identify potential scams with ScamSentry AI.
+            </p>
 
-        <div className="login-footer">
-          Don't have an account?{" "}
-          <button type="button" onClick={onRegister}>
-            Create Account
-          </button>
-        </div>
+            <div className="login-features">
+              <div className="login-feature">
+                <span>01</span>
+                <div>
+                  <strong>Smart Scam Detection</strong>
+                  <small>AI-powered security analysis</small>
+                </div>
+              </div>
+
+              <div className="login-feature">
+                <span>02</span>
+                <div>
+                  <strong>Transaction Protection</strong>
+                  <small>Identify suspicious activity</small>
+                </div>
+              </div>
+
+              <div className="login-feature">
+                <span>03</span>
+                <div>
+                  <strong>Unified Security Dashboard</strong>
+                  <small>Monitor your security scans</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="login-brand-footer">
+            SCAMSENTRY AI <span>•</span> SECURITY INTELLIGENCE
+          </div>
+        </section>
+
+        <section className="login-form-panel">
+          <div className="login-card">
+            <div className="login-card-heading">
+              <span className="login-eyebrow">SECURE ACCESS</span>
+              <h2>Welcome Back</h2>
+              <p>Sign in to continue to your security dashboard.</p>
+            </div>
+
+            <form onSubmit={handleSubmit}>
+              <label>Email Address</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="name@example.com"
+                autoComplete="email"
+                required
+              />
+
+              <label>Password</label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                autoComplete="current-password"
+                required
+              />
+
+              {error && <p className="login-error">{error}</p>}
+
+              <button type="submit" disabled={loading}>
+                {loading ? "Signing in..." : "Sign In to ScamSentry"}
+                {!loading && <span>→</span>}
+              </button>
+            </form>
+
+            <div className="login-security-note">
+              <span>◈</span>
+              Your account access is protected.
+            </div>
+
+            <div className="login-footer">
+              Don't have an account?{" "}
+              <button type="button" onClick={onRegister}>
+                Create Account
+              </button>
+            </div>
+          </div>
+        </section>
+
       </div>
     </div>
   );
+
 }

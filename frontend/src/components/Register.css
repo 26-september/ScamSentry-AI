@@ -4,180 +4,599 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 30px 16px;
-  background: linear-gradient(135deg, #e0f2fe, #f0f9ff, #dbeafe);
+  padding: 35px 24px;
   box-sizing: border-box;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(23, 112, 185, 0.20), transparent 32%),
+    radial-gradient(circle at 85% 85%, rgba(0, 198, 220, 0.10), transparent 30%),
+    #071321;
+}
+
+.register-shell {
+  width: 100%;
+  max-width: 1150px;
+  min-height: 720px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #0c1b2e;
+  border: 1px solid #1e3854;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.38);
+}
+
+/* BRAND PANEL */
+
+.register-brand-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px 48px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #0d2946, #0a1b30 58%, #081625);
+  border-right: 1px solid #1c3c59;
+}
+
+.register-brand-panel::after {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  right: -150px;
+  bottom: -180px;
+  border: 1px solid rgba(65, 178, 255, 0.13);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(65, 178, 255, 0.035),
+    0 0 0 75px rgba(65, 178, 255, 0.025);
+  pointer-events: none;
+}
+
+.register-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  position: relative;
+  z-index: 1;
+}
+
+.register-brand-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #164c78, #123451);
+  border: 1px solid #28618b;
+  color: #6dc7ff;
+  font-size: 27px;
+}
+
+.register-brand h1 {
+  margin: 0;
+  color: #f2f7fd;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.register-brand h1 span {
+  color: #45b9f4;
+}
+
+.register-brand p {
+  margin: 5px 0 0;
+  color: #7896b4;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.register-brand-content {
+  max-width: 460px;
+  position: relative;
+  z-index: 1;
+  padding: 45px 0;
+}
+
+.register-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 1px solid #244a69;
+  border-radius: 30px;
+  background: rgba(19, 57, 88, 0.55);
+  color: #8cc9f2;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.register-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #37d99a;
+  box-shadow: 0 0 10px rgba(55, 217, 154, 0.6);
+}
+
+.register-brand-content h2 {
+  margin: 25px 0 15px;
+  color: #f1f7ff;
+  font-size: clamp(34px, 4vw, 47px);
+  line-height: 1.13;
+  letter-spacing: -1.8px;
+}
+
+.register-brand-content h2 span {
+  display: block;
+  color: #50baff;
+}
+
+.register-brand-content > p {
+  max-width: 410px;
+  color: #9bb0c7;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.register-benefits {
+  display: grid;
+  gap: 19px;
+  margin-top: 38px;
+}
+
+.register-benefit {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.register-benefit > span {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #294b69;
+  border-radius: 10px;
+  background: #102a44;
+  color: #55bafa;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.register-benefit strong,
+.register-benefit small {
+  display: block;
+}
+
+.register-benefit strong {
+  color: #dceafa;
+  font-size: 12px;
+}
+
+.register-benefit small {
+  margin-top: 4px;
+  color: #7892ad;
+  font-size: 10px;
+}
+
+.register-brand-footer {
+  position: relative;
+  z-index: 1;
+  color: #627f9b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.register-brand-footer span {
+  padding: 0 7px;
+  color: #41b8f2;
+}
+
+/* FORM PANEL */
+
+.register-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 42px;
+  background: #0b192a;
 }
 
 .register-card {
   width: 100%;
-  max-width: 440px;
-  padding: 35px;
-  background: #ffffff;
-  border-radius: 18px;
-  box-shadow: 0 12px 40px rgba(15, 60, 100, 0.12);
+  max-width: 410px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   box-sizing: border-box;
 }
 
-.register-card h1 {
-  margin: 0;
-  text-align: center;
-  color: #0369a1;
-  font-size: 28px;
+.register-heading {
+  margin-bottom: 25px;
+}
+
+.register-eyebrow {
+  display: inline-block;
+  color: #48b9f4;
+  font-size: 10px;
   font-weight: 800;
+  letter-spacing: 1.8px;
 }
 
-.register-card h2 {
-  margin: 12px 0 6px;
-  text-align: center;
-  color: #0f172a;
-  font-size: 23px;
+.register-heading h2 {
+  margin: 12px 0 8px;
+  color: #f1f6fc;
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
 }
 
-.register-subtitle {
-  margin: 0 0 26px;
-  text-align: center;
-  color: #64748b;
-  font-size: 14px;
-  line-height: 1.5;
+.register-heading p {
+  margin: 0;
+  color: #8fa5bc;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
-.register-card form {
+/* REGISTRATION FORM */
+
+.register-card > form:not(.email-verification-form) {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .register-card label {
-  margin-top: 8px;
-  color: #334155;
-  font-size: 14px;
-  font-weight: 600;
+  margin-top: 7px;
+  color: #c5d4e3;
+  font-size: 12px;
+  font-weight: 650;
 }
 
-.register-card input {
+.register-card input,
+.register-card select {
   width: 100%;
+  min-width: 0;
   padding: 13px 14px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #2b435c;
   border-radius: 9px;
-  background: #ffffff;
-  color: #0f172a;
-  font-size: 14px;
+  background: #101f32;
+  color: #f2f7fd;
+  font-size: 13px;
   box-sizing: border-box;
   outline: none;
+  transition: 0.2s;
 }
 
-.register-card input:focus {
-  border-color: #0284c7;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+.register-card input::placeholder {
+  color: #637b95;
 }
 
-.register-card form button,
-.phone-verification button {
-  width: 100%;
-  margin-top: 14px;
-  padding: 13px;
-  border: none;
-  border-radius: 9px;
-  background: #0284c7;
+.register-card input:focus,
+.register-card select:focus {
+  border-color: #36a9e8;
+  box-shadow: 0 0 0 3px rgba(54, 169, 232, 0.13);
+  background: #12253b;
+}
+
+.register-card select option {
+  background: #101f32;
   color: #ffffff;
-  font-size: 15px;
-  font-weight: 700;
+}
+
+.phone-input-group {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 9px;
+  width: 100%;
+}
+
+.phone-input-group select {
+  padding: 13px 9px;
+  font-size: 12px;
+}
+
+.phone-input-group input {
+  min-width: 0;
+}
+
+.register-card > form:not(.email-verification-form) > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #2997d2;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #087ebd, #1265ad);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: 0.2s;
 }
 
-.register-card form button:hover,
-.phone-verification button:hover {
-  background: #0369a1;
+.register-card form button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+  box-shadow: 0 10px 25px rgba(0, 126, 189, 0.20);
 }
 
-.register-card button:disabled {
-  opacity: 0.6;
+.register-card form button:disabled {
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
-.register-message {
-  margin-top: 16px;
-  color: #15803d;
-  font-size: 14px;
+.register-card form button span {
+  font-size: 19px;
+}
+
+/* EMAIL VERIFICATION */
+
+.email-verification-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 5px;
+  padding: 22px;
+  background: #101e32;
+  border: 1px solid #294766;
+  border-radius: 15px;
+}
+
+.verification-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #173b60;
+  border: 1px solid #286092;
+  border-radius: 17px;
+}
+
+.verification-icon span {
+  color: #60bdff;
+  font-size: 29px;
+}
+
+.email-verification-form h3 {
+  margin: 3px 0;
+  color: #f1f7ff;
   text-align: center;
+  font-size: 22px;
+}
+
+.verification-description {
+  color: #a9bdd3;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.verification-email-box {
+  width: 100%;
+  padding: 15px;
+  background: #172d47;
+  border: 1px solid #31577b;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+.verification-email-box span {
+  color: #66baff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.verification-email-box strong {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.email-verification-form .otp-label {
+  color: #b9cce0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-top: 5px;
+}
+
+.email-verification-form .verification-otp-input {
+  width: 100%;
+  padding: 16px 12px;
+  background: #0b1728;
+  border: 1px solid #355777;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 12px;
+  text-align: center;
+}
+
+.email-verification-form .verification-otp-input::placeholder {
+  color: #526b84;
+  letter-spacing: 12px;
+}
+
+.email-verification-form .verification-otp-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+}
+
+.otp-hint {
+  color: #849bb5;
+  text-align: center;
+  font-size: 11px;
+}
+
+.email-verification-form button {
+  width: 100%;
+  background: linear-gradient(135deg, #0788d1, #1265b2);
+  border: 1px solid #249ee5;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 14px;
+  margin-top: 5px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.email-verification-form button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #159fe9, #0875c8);
+}
+
+/* MESSAGES AND FOOTER */
+
+.register-message {
+  padding: 11px 12px;
+  margin-top: 15px;
+  border: 1px solid rgba(55, 217, 154, 0.25);
+  border-radius: 8px;
+  background: rgba(16, 100, 70, 0.15);
+  color: #86efac;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .register-error {
-  margin-top: 16px;
-  color: #dc2626;
-  font-size: 14px;
-  text-align: center;
+  padding: 11px 12px;
+  margin-top: 15px;
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  border-radius: 8px;
+  background: rgba(127, 29, 29, 0.16);
+  color: #fca5a5;
+  font-size: 12px;
+  line-height: 1.5;
   overflow-wrap: anywhere;
-}
-
-.phone-verification {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.phone-verification h2 {
-  margin-top: 8px;
-}
-
-.phone-verification p {
-  color: #475569;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-
-#recaptcha-container {
-  display: flex;
-  justify-content: center;
-  margin: 12px 0;
 }
 
 .register-footer {
   margin-top: 25px;
+  padding-top: 19px;
+  border-top: 1px solid #20364c;
   text-align: center;
-  color: #64748b;
-  font-size: 14px;
+  color: #8fa5bc;
+  font-size: 12px;
 }
 
 .register-footer button {
   border: none;
-  background: none;
-  color: #0284c7;
-  font-weight: 700;
-  cursor: pointer;
-}
-.phone-input-group {
-  display: flex;
-  gap: 8px;
-  width: 100%;
-  margin-bottom: 18px;
-}
-
-.phone-input-group select {
-  width: 42%;
-  min-width: 125px;
-  padding: 12px 8px;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #1f2937;
-  font-size: 14px;
+  background: transparent;
+  color: #55bafa;
+  font-size: 12px;
+  font-weight: 800;
   cursor: pointer;
 }
 
-.phone-input-group input {
-  flex: 1;
-  min-width: 0;
-  width: 58%;
-  margin-bottom: 0;
-  box-sizing: border-box;
+.register-footer button:hover {
+  color: #91d5ff;
+  text-decoration: underline;
 }
 
-.phone-input-group select:focus,
-.phone-input-group input:focus {
-  outline: none;
-  border-color: #0284c7;
-  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.12);
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .register-shell {
+    grid-template-columns: 1fr;
+    max-width: 550px;
+    min-height: unset;
+  }
+
+  .register-brand-panel {
+    min-height: 330px;
+    padding: 30px;
+  }
+
+  .register-brand-content {
+    padding: 35px 0 25px;
+  }
+
+  .register-brand-content h2 {
+    font-size: 35px;
+  }
+
+  .register-form-panel {
+    padding: 38px 30px;
+  }
+}
+
+@media (max-width: 520px) {
+  .register-page {
+    padding: 16px;
+  }
+
+  .register-shell {
+    border-radius: 17px;
+  }
+
+  .register-brand-panel {
+    padding: 25px 22px;
+    min-height: unset;
+  }
+
+  .register-brand-content {
+    padding: 30px 0 22px;
+  }
+
+  .register-brand-content h2 {
+    font-size: 30px;
+  }
+
+  .register-benefits {
+    gap: 15px;
+  }
+
+  .register-form-panel {
+    padding: 30px 20px;
+  }
+
+  .register-heading h2 {
+    font-size: 25px;
+  }
+
+  .phone-input-group {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .phone-input-group select {
+    font-size: 11px;
+    padding: 12px 5px;
+  }
+
+  .email-verification-form {
+    padding: 17px;
+  }
+
+  .verification-email-box strong {
+    font-size: 12px;
+  }
+
+  .email-verification-form .verification-otp-input {
+    letter-spacing: 8px;
+  }
 }

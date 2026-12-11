@@ -1,39 +1,78 @@
+const API_URL = "http://127.0.0.1:8001/auth/scan-history";
 
-const STORAGE_KEY = "scamsentry_scan_history";
+function getHeaders() {
+  const token = localStorage.getItem("scamsentry_token");
 
-export function saveScanHistory(scan) {
+  return {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${token}`,
+  };
+}
+
+export async function saveScanHistory(scan) {
+  const token = localStorage.getItem("scamsentry_token");
+  if (!token) return null;
+
   try {
-    const existing = JSON.parse(
-      localStorage.getItem(STORAGE_KEY) || "[]"
-    );
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: getHeaders(),
+      body: JSON.stringify(scan),
+    });
 
-    const newScan = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      timestamp: new Date().toISOString(),
-      ...scan
-    };
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      throw new Error(data.detail || "Unable to save scan history.");
+    }
 
-    const updated = [newScan, ...existing].slice(0, 500);
-
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-
-    return newScan;
+    const data = await response.json();
+    return data.scan;
   } catch (error) {
     console.error("Unable to save scan history:", error);
     return null;
   }
 }
 
-export function getScanHistory() {
+export async function getScanHistory() {
+  const token = localStorage.getItem("scamsentry_token");
+  if (!token) return [];
+
   try {
-    return JSON.parse(
-      localStorage.getItem(STORAGE_KEY) || "[]"
-    );
-  } catch {
+    const response = await fetch(API_URL, {
+      headers: getHeaders(),
+    });
+
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      throw new Error(data.detail || "Unable to load scan history.");
+    }
+
+    const data = await response.json();
+    return data.history || [];
+  } catch (error) {
+    console.error("Unable to load scan history:", error);
     return [];
   }
 }
 
-export function clearScanHistory() {
-  localStorage.removeItem(STORAGE_KEY);
+export async function clearScanHistory() {
+  const token = localStorage.getItem("scamsentry_token");
+  if (!token) return false;
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "DELETE",
+      headers: getHeaders(),
+    });
+
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      throw new Error(data.detail || "Unable to clear scan history.");
+    }
+
+    return true;
+  } catch (error) {
+    console.error("Unable to clear scan history:", error);
+    return false;
+  }
 }

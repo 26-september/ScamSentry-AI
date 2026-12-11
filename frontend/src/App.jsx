@@ -115,8 +115,23 @@ const lowRiskCount = scanHistory.filter(
 const threatsDetected = highRiskCount + mediumRiskCount;
 
 useEffect(() => {
-  setScanHistory(getScanHistory());
-}, [activePage]);
+  if (!isAuthenticated) {
+    setScanHistory([]);
+    return;
+  }
+
+  let active = true;
+
+  getScanHistory().then((records) => {
+    if (active) {
+      setScanHistory(records);
+    }
+  });
+
+  return () => {
+    active = false;
+  };
+}, [activePage, isAuthenticated]);
 useEffect(() => {
   const token = localStorage.getItem("scamsentry_token");
 
@@ -188,6 +203,7 @@ function handleRegisterLogin() {
 function handleLogout() {
   localStorage.removeItem("scamsentry_token");
   setAuthUser(null);
+  setScanHistory([]);
   setIsAuthenticated(false);
   setAuthPage("login");
 }
