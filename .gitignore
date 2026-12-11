@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ScamSentry AI private credentials
+**/auth_data/
+**/.env
+**/.env.local
+**/firebase-service-account.json

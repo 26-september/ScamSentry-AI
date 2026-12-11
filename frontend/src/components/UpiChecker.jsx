@@ -20,7 +20,16 @@ const [loading, setLoading] = useState(false);
   const formatResult = validateUpiId(cleanedId);
 
   if (!formatResult.valid) {
+    saveScanHistory({
+  module: "UPI Checker",
+  category: "UPI Format Check",
+  result: "INVALID_FORMAT",
+  riskLevel: "UNKNOWN",
+  riskScore: null,
+  prediction: "INVALID_FORMAT"
+});
     setResult({
+      
       ...formatResult,
       formatMessage: formatResult.message,
       databaseStatus: "INVALID_FORMAT",
@@ -46,6 +55,14 @@ const [loading, setLoading] = useState(false);
     }
 
     const databaseResult = await response.json();
+    saveScanHistory({
+  module: "UPI Checker",
+  category: "UPI Lookup",
+  result: databaseResult.status || "UNKNOWN",
+  riskLevel: riskAnalysis.riskLevel || "UNKNOWN",
+  riskScore: null,
+  prediction: databaseResult.status || "UNKNOWN"
+});
 
     setResult({
       ...formatResult,
@@ -65,7 +82,14 @@ const [loading, setLoading] = useState(false);
     });
   } catch (error) {
     console.error("UPI database lookup error:", error);
-
+    saveScanHistory({
+  module: "UPI Checker",
+  category: "UPI Lookup",
+  result: "API_ERROR",
+  riskLevel: "UNKNOWN",
+  riskScore: null,
+  prediction: "API_ERROR"
+});
     setResult({
       ...formatResult,
       ...analyzeUpiRisk(cleanedId),

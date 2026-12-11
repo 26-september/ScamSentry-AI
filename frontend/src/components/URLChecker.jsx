@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import "./URLChecker.css";
+import { saveScanHistory } from "../utils/scanHistory";
 
 export default function URLChecker() {
   const [url, setUrl] = useState("");
@@ -37,7 +38,16 @@ export default function URLChecker() {
         throw new Error(data.detail || "URL analysis failed.");
       }
 
-      setResult(data);
+      saveScanHistory({
+  module: "URL Checker",
+  category: "Website URL Analysis",
+  result: data.prediction || "UNKNOWN",
+  riskLevel: data.risk_level || "UNKNOWN",
+  riskScore: data.risk_score ?? null,
+  prediction: data.prediction || "UNKNOWN"
+});
+
+setResult(data);
 
     } catch (err) {
       setError(

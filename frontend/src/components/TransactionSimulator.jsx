@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import "./TransactionSimulator.css";
+import { saveScanHistory } from "../utils/scanHistory";
 
 const initialForm = {
   sender_upi: "",
@@ -95,7 +96,14 @@ function TransactionSimulator() {
       if (!response.ok) {
         throw new Error(data.detail || "Transaction analysis failed.");
       }
-
+saveScanHistory({
+  module: "Transaction Simulator",
+  category: "UPI Transaction Simulation",
+  result: data.prediction || "UNKNOWN",
+  riskLevel: data.risk_level || "UNKNOWN",
+  riskScore: data.fraud_probability ?? null,
+  prediction: data.prediction || "UNKNOWN"
+});
       setResult({
         ...data,
         transaction_details: {

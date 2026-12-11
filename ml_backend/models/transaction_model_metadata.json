@@ -1,0 +1,20 @@
+{
+    "model": "Random Forest",
+    "dataset": "upi_behavior_dataset.csv",
+    "features": [
+        "trans_hour",
+        "trans_day",
+        "trans_month",
+        "trans_amount",
+        "transaction_frequency"
+    ],
+    "target": "is_fraud",
+    "training_records": 8000,
+    "testing_records": 2000,
+    "split_method": "Chronological 80/20",
+    "accuracy": 0.99,
+    "roc_auc": 0.9799,
+    "pr_auc": 0.893,
+    "simulated_features": [],
+    "warning": "The dataset is synthetic. Evaluation metrics do not establish real-world fraud detection accuracy. Failed transaction history is unavailable."
+}

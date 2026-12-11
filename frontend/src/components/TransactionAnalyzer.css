@@ -1,6 +1,6 @@
 
 /* =================================
-   TRANSACTION ANALYZER PAGE
+   TRANSACTION ANALYZER - PREMIUM THEME
 ================================= */
 
 .transaction-analyzer-page {
@@ -8,7 +8,7 @@
   min-height: 100vh;
   padding: 35px 30px;
   box-sizing: border-box;
-  color: #e5e7eb;
+  color: #e8f1ff;
 }
 
 .transaction-header {
@@ -19,7 +19,7 @@
 .transaction-eyebrow {
   display: inline-block;
   margin-bottom: 12px;
-  color: #60a5fa;
+  color: #49baff;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.8px;
@@ -27,7 +27,7 @@
 
 .transaction-header h1 {
   margin: 0 0 10px;
-  color: #f8fafc;
+  color: #f3f8ff;
   font-size: 32px;
   font-weight: 800;
   letter-spacing: -0.6px;
@@ -35,7 +35,7 @@
 
 .transaction-header p {
   margin: 0;
-  color: #94a3b8;
+  color: #9bb2cc;
   font-size: 15px;
   line-height: 1.7;
 }
@@ -49,11 +49,11 @@
   margin: 0 auto;
   padding: 34px;
   box-sizing: border-box;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: #11243b;
+  border: 1px solid #223c59;
   border-radius: 20px;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
-  color: #1e293b;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+  color: #e8f1ff;
 }
 
 .transaction-section-title {
@@ -62,14 +62,14 @@
 
 .transaction-section-title h2 {
   margin: 0 0 7px;
-  color: #172033;
+  color: #edf5ff;
   font-size: 22px;
   font-weight: 800;
 }
 
 .transaction-section-title p {
   margin: 0;
-  color: #64748b;
+  color: #9bb2cc;
   font-size: 14px;
 }
 
@@ -96,7 +96,7 @@
 }
 
 .transaction-field label {
-  color: #334155;
+  color: #d5e4f5;
   font-size: 14px;
   font-weight: 750;
 }
@@ -106,33 +106,38 @@
   min-height: 52px;
   padding: 0 15px;
   box-sizing: border-box;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #34516f;
   border-radius: 12px;
   outline: none;
-  background: #f8fafc;
-  color: #1e293b;
+  background: #0b192d;
+  color: #f3f8ff;
   font-size: 15px;
   transition: all 0.2s ease;
 }
 
 .transaction-field input:hover {
-  border-color: #94a3b8;
-  background: #ffffff;
+  border-color: #4b83b5;
+  background: #10243c;
 }
 
 .transaction-field input:focus {
-  border-color: #2563eb;
-  background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.11);
+  border-color: #38bdf8;
+  background: #0d2037;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
 }
 
 .transaction-field input::placeholder {
-  color: #94a3b8;
+  color: #7890aa;
   opacity: 1;
 }
 
+.transaction-field input::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+  cursor: pointer;
+}
+
 .transaction-field small {
-  color: #64748b;
+  color: #91a8c2;
   font-size: 12px;
   line-height: 1.5;
 }
@@ -160,24 +165,26 @@
 .transaction-analyze-btn {
   flex: 1;
   padding: 0 24px;
-  background: linear-gradient(135deg, #16a34a, #15803d);
+  background: linear-gradient(135deg, #168bd0, #0874b5);
   color: #ffffff;
-  box-shadow: 0 5px 14px rgba(22, 163, 74, 0.2);
+  box-shadow: 0 5px 16px rgba(14, 133, 205, 0.2);
 }
 
 .transaction-analyze-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(22, 163, 74, 0.25);
+  background: linear-gradient(135deg, #25a5ed, #1285ca);
+  box-shadow: 0 8px 20px rgba(22, 145, 215, 0.25);
 }
 
 .transaction-clear-btn {
   padding: 0 28px;
-  background: #e2e8f0;
-  color: #334155;
+  background: #263d58;
+  color: #d5e4f5;
+  border: 1px solid #34516f !important;
 }
 
 .transaction-clear-btn:hover {
-  background: #cbd5e1;
+  background: #304c6b;
 }
 
 .transaction-actions button:disabled {
@@ -194,7 +201,7 @@
 .transaction-result {
   margin-top: 30px;
   padding: 28px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #34516f;
   border-radius: 17px;
   animation: resultAppear 0.35s ease;
 }
@@ -212,27 +219,27 @@
 }
 
 .transaction-result.high {
-  background: #fff1f2;
-  border-color: #fda4af;
-  color: #991b1b;
+  background: #301d2b;
+  border-color: #8f4050;
+  color: #ffabb4;
 }
 
 .transaction-result.medium {
-  background: #fffbeb;
-  border-color: #fcd34d;
-  color: #92400e;
+  background: #30291d;
+  border-color: #8b6b35;
+  color: #ffd58b;
 }
 
 .transaction-result.low {
-  background: #f0fdf4;
-  border-color: #86efac;
-  color: #166534;
+  background: #163128;
+  border-color: #34765c;
+  color: #8de4b9;
 }
 
 .transaction-result.invalid {
-  background: #fff1f2;
-  border-color: #fecaca;
-  color: #991b1b;
+  background: #301d2b;
+  border-color: #8f4050;
+  color: #ffabb4;
 }
 
 /* =================================
@@ -252,7 +259,7 @@
   font-size: 11px;
   font-weight: 850;
   letter-spacing: 1.5px;
-  opacity: 0.75;
+  opacity: 0.85;
 }
 
 .result-heading h2 {
@@ -275,7 +282,7 @@
   height: 100px;
   border: 4px solid currentColor;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(0, 0, 0, 0.16);
 }
 
 .risk-score-circle strong {
@@ -291,7 +298,7 @@
   margin: 24px 0 13px;
   font-size: 14px;
   line-height: 1.6;
-  opacity: 0.9;
+  opacity: 0.95;
 }
 
 .risk-meter {
@@ -300,7 +307,7 @@
   margin: 14px 0;
   overflow: hidden;
   border-radius: 20px;
-  background: rgba(100, 116, 139, 0.2);
+  background: rgba(0, 0, 0, 0.25);
 }
 
 .risk-meter-fill {
@@ -322,7 +329,7 @@
 .result-subsection {
   margin-top: 27px;
   padding-top: 22px;
-  border-top: 1px solid rgba(100, 116, 139, 0.22);
+  border-top: 1px solid rgba(180, 205, 230, 0.2);
 }
 
 .result-subsection h3 {
@@ -338,9 +345,9 @@
   gap: 12px;
   margin: 11px 0;
   padding: 14px 15px;
-  border: 1px solid rgba(148, 163, 184, 0.15);
+  border: 1px solid rgba(148, 180, 210, 0.18);
   border-radius: 11px;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(8, 20, 38, 0.55);
 }
 
 .transaction-indicator span,
@@ -352,7 +359,7 @@
 .transaction-indicator p,
 .transaction-recommendation p {
   margin: 0;
-  color: #334155;
+  color: #d5e4f5;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -364,10 +371,10 @@
 .transaction-disclaimer {
   margin: 21px 0 0;
   padding: 14px 16px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #34516f;
   border-radius: 11px;
-  background: #f1f5f9;
-  color: #64748b;
+  background: #0b192d;
+  color: #9bb2cc;
   font-size: 12px;
   line-height: 1.7;
 }

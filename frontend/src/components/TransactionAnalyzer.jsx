@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import "./TransactionAnalyzer.css";
+import { saveScanHistory } from "../utils/scanHistory";
 
 const initialForm = {
   trans_datetime: "",
@@ -96,7 +97,16 @@ export default function TransactionAnalyzer() {
         );
       }
 
-      setResult(data);
+      saveScanHistory({
+  module: "Transaction Analyzer",
+  category: "Transaction Fraud Analysis",
+  result: data.prediction || "UNKNOWN",
+  riskLevel: data.risk_level || "UNKNOWN",
+  riskScore: data.fraud_probability ?? null,
+  prediction: data.prediction || "UNKNOWN"
+});
+
+setResult(data);
 
     } catch (err) {
       setError(

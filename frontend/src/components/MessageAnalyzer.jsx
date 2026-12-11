@@ -2,6 +2,7 @@
 import { useState } from "react";
 import "./MessageAnalyzer.css";
 import { analyzeIndianFraudPatterns } from "../utils/messageRiskAnalyzer";
+import { saveScanHistory } from "../utils/scanHistory";
 
 export default function MessageAnalyzer() {
   const [message, setMessage] = useState("");
@@ -39,6 +40,14 @@ export default function MessageAnalyzer() {
       }
 
       const fraudAnalysis = analyzeIndianFraudPatterns(message);
+saveScanHistory({
+  module: "Message Analyzer",
+  category: "SMS / Message Analysis",
+  result: data.classification || "UNKNOWN",
+  riskLevel: data.classification === "SPAM" ? "HIGH" : "LOW",
+  riskScore: data.spam_probability ?? null,
+  prediction: data.classification || "UNKNOWN"
+});
 
 setResult({
   ...data,
