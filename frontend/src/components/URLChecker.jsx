@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from "react";
 import "./URLChecker.css";
 import { saveScanHistory } from "../utils/scanHistory";
@@ -183,7 +183,7 @@ setResult(data);
     </div>
 
     <div className="url-result-section">
-      <h3>⚠ Detected Indicators</h3>
+      <h3>⚠  Detected Indicators</h3>
 
       <div className="url-indicator-list">
         {result.indicators?.map((item, index) => (
@@ -225,3 +225,5 @@ setResult(data);
     </div>
   );
 }
+
+

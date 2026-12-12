@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from "react";
 import "./TransactionAnalyzer.css";
 import { saveScanHistory } from "../utils/scanHistory";
@@ -269,7 +269,7 @@ setResult(data);
 
               {result.indicators.map((item, index) => (
                 <div className="transaction-indicator" key={index}>
-                  <span>⚠</span>
+                  <span>⚠ </span>
                   <p>{item}</p>
                 </div>
               ))}
@@ -309,3 +309,5 @@ setResult(data);
     </div>
   );
 }
+
+

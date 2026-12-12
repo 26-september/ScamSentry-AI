@@ -1,4 +1,4 @@
-import { analyzeUpiRisk } from "../utils/upiRiskAnalyzer";
+﻿import { analyzeUpiRisk } from "../utils/upiRiskAnalyzer";
 import { useState } from "react";
 import { validateUpiId } from "../utils/upiValidator";
 import upiDatabase from "../data/upiDatabase";
@@ -467,7 +467,7 @@ case "API_ERROR":
               {/* SCAM INTELLIGENCE */}
               <div className="upi-intelligence-section">
                 <div className="upi-intelligence-header">
-                  <h2>🛡️ Scam Intelligence Analysis</h2>
+                  <h2>🛡️️ Scam Intelligence Analysis</h2>
                   <p>
                     Common UPI fraud patterns from our source-based
                     intelligence database. These are general warnings,
@@ -538,7 +538,7 @@ case "API_ERROR":
 
               {/* SAFETY NOTICE */}
               <div className="upi-safety-notice">
-                <span>🛡️</span>
+                <span>🛡️️</span>
                 <p>
                   A valid UPI format does not verify the account owner's
                   identity. No matching account record does not mean
@@ -554,3 +554,5 @@ case "API_ERROR":
     </div>
   );
 }
+
+

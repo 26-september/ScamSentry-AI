@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from "react";
 import "./MessageAnalyzer.css";
 import { analyzeIndianFraudPatterns } from "../utils/messageRiskAnalyzer";
@@ -85,7 +85,7 @@ setResult({
       </div>
 
       <div className="analyzer-card">
-        <div className="analyzer-icon">⚠</div>
+        <div className="analyzer-icon">⚠ </div>
 
         <h2>Analyze a Message</h2>
 
@@ -111,7 +111,7 @@ setResult({
           onClick={analyzeMessage}
           disabled={loading || !message.trim()}
         >
-          {loading ? "Analyzing..." : "🔍 Analyze Message"}
+          {loading ? "Analyzing..." : "🔍 Analyze Message"}
         </button>
 
         {error && (
@@ -128,7 +128,7 @@ setResult({
             }`}
           >
             <h3>
-              {isSpam ? "⚠ SPAM DETECTED" : "✓ HAM — NOT CLASSIFIED AS SPAM"}
+              {isSpam ? "⚠  SPAM DETECTED" : "✓ HAM — NOT CLASSIFIED AS SPAM"}
             </h3>
 
             <div className="risk-score">
@@ -157,7 +157,7 @@ setResult({
     {result.fraudAnalysis.indicators.map((indicator, index) => (
       <div className="warning-item" key={index}>
         <strong>
-          {indicator.severity === "HIGH" ? "🔴" : "🟠"}{" "}
+          {indicator.severity === "HIGH" ? "🔴" : "🟡 "}{" "}
           {indicator.category}
         </strong>
 
@@ -208,3 +208,4 @@ setResult({
     </div>
   );
 }
+

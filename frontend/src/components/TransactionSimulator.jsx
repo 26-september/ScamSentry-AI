@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from "react";
 import "./TransactionSimulator.css";
 import { saveScanHistory } from "../utils/scanHistory";
@@ -468,3 +468,6 @@ saveScanHistory({
 }
 
 export default TransactionSimulator;
+
+
+

@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8001/auth/scan-history";
+﻿const API_URL = "http://127.0.0.1:8001/auth/scan-history";
 
 function getHeaders() {
   const token = localStorage.getItem("scamsentry_token");
@@ -76,3 +76,4 @@ export async function clearScanHistory() {
     return false;
   }
 }
+

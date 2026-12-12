@@ -1,4 +1,4 @@
-import { saveScanHistory } from "./utils/scanHistory";
+﻿import { saveScanHistory } from "./utils/scanHistory";
 import { useRef, useState, useEffect } from "react";
 import { Html5Qrcode } from "html5-qrcode";
 import jsQR from "jsqr";
@@ -1562,7 +1562,7 @@ const finalAssessment = result
 {result.warnings.length > 0 ? (
   result.warnings.map((warning, index) => (
     <div className="detection-finding" key={index}>
-      <span>⚠️</span>
+      <span>⚠ ️</span>
       <span>{warning}</span>
     </div>
   ))
@@ -1599,3 +1599,5 @@ const finalAssessment = result
 }
 
 export default QRScanner;
+
+

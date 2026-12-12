@@ -89,7 +89,13 @@ app.include_router(auth_router)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+    "http://localhost:5173",
+    "http://10.238.183.222:5173",
+    "https://localhost",
+    "capacitor://localhost",
+    "http://localhost",
+],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
