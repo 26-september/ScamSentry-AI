@@ -1,5 +1,6 @@
 ﻿
 import { useEffect, useState } from "react";
+import API_URL from "../utils/api";
 
 import {
   UserRound,
@@ -78,7 +79,7 @@ export default function MyProfile({
     try {
       const token = localStorage.getItem("scamsentry_token");
 
-      const response = await fetch("http://127.0.0.1:8001/auth/me", {
+      const response = await fetch(`${API_URL}/auth/me`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

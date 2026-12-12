@@ -24,8 +24,10 @@ from email_service import generate_email_otp, send_email_otp
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
-AUTH_DIR = BASE_DIR / "auth_data"
-AUTH_DIR.mkdir(exist_ok=True)
+AUTH_DIR = Path(
+    os.getenv("SCAMSENTRY_DATA_DIR", str(BASE_DIR / "auth_data"))
+)
+AUTH_DIR.mkdir(parents=True, exist_ok=True)
 
 DATABASE_PATH = AUTH_DIR / "users_otp.db"
 SECRET_PATH = AUTH_DIR / ".secret_key"

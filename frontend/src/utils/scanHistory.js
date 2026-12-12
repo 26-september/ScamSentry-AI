@@ -1,4 +1,6 @@
-﻿const API_URL = "http://127.0.0.1:8001/auth/scan-history";
+﻿import API_URL from "./api";
+
+const HISTORY_URL = `${API_URL}/auth/scan-history`;
 
 function getHeaders() {
   const token = localStorage.getItem("scamsentry_token");
@@ -14,7 +16,7 @@ export async function saveScanHistory(scan) {
   if (!token) return null;
 
   try {
-    const response = await fetch(API_URL, {
+    const response = await fetch(HISTORY_URL, {
       method: "POST",
       headers: getHeaders(),
       body: JSON.stringify(scan),
@@ -38,7 +40,7 @@ export async function getScanHistory() {
   if (!token) return [];
 
   try {
-    const response = await fetch(API_URL, {
+    const response = await fetch(HISTORY_URL, {
       headers: getHeaders(),
     });
 
@@ -60,7 +62,7 @@ export async function clearScanHistory() {
   if (!token) return false;
 
   try {
-    const response = await fetch(API_URL, {
+    const response = await fetch(HISTORY_URL, {
       method: "DELETE",
       headers: getHeaders(),
     });

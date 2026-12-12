@@ -1,4 +1,5 @@
 ﻿import { saveScanHistory } from "./utils/scanHistory";
+import API_URL from "./utils/api";
 import { useRef, useState, useEffect } from "react";
 import { Html5Qrcode } from "html5-qrcode";
 import jsQR from "jsqr";
@@ -816,7 +817,7 @@ function QRScanner() {
   formData.append("file", imageFile);
 
   const response = await fetch(
-    "http://127.0.0.1:8001/analyze/qr-image",
+    `${API_URL}/analyze/qr-image`,
     {
       method: "POST",
       body: formData

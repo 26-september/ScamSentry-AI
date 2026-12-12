@@ -3,6 +3,7 @@ import { useState } from "react";
 import "./MessageAnalyzer.css";
 import { analyzeIndianFraudPatterns } from "../utils/messageRiskAnalyzer";
 import { saveScanHistory } from "../utils/scanHistory";
+import API_URL from "../utils/api";
 
 export default function MessageAnalyzer() {
   const [message, setMessage] = useState("");
@@ -19,7 +20,7 @@ export default function MessageAnalyzer() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8001/analyze/message",
+        `${API_URL}/analyze/message`,
         {
           method: "POST",
           headers: {

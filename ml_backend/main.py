@@ -1,3 +1,4 @@
+import os
 import joblib
 from pathlib import Path
 import io
@@ -90,12 +91,17 @@ app.include_router(auth_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-    "http://localhost:5173",
-    "http://10.238.183.222:5173",
-    "https://localhost",
-    "capacitor://localhost",
-    "http://localhost",
-],
+        "http://localhost:5173",
+        "http://10.238.183.222:5173",
+        "https://localhost",
+        "capacitor://localhost",
+        "http://localhost",
+        *[
+            origin.strip()
+            for origin in os.getenv("FRONTEND_URL", "").split(",")
+            if origin.strip()
+        ],
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

@@ -1,4 +1,4 @@
-﻿
+
 import { useState } from "react";
 import {
   RecaptchaVerifier,
@@ -7,7 +7,7 @@ import {
 
 import { auth } from "../firebase";
 
-const API_URL = "http://127.0.0.1:8001";
+import API_URL from "../utils/api";
 
 export default function PhoneVerification({
   email,
@@ -163,5 +163,3 @@ export default function PhoneVerification({
     </div>
   );
 }
-
-

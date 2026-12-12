@@ -2,6 +2,7 @@
 import { useState } from "react";
 import "./URLChecker.css";
 import { saveScanHistory } from "../utils/scanHistory";
+import API_URL from "../utils/api";
 
 export default function URLChecker() {
   const [url, setUrl] = useState("");
@@ -22,7 +23,7 @@ export default function URLChecker() {
       setLoading(true);
 
       const response = await fetch(
-        "http://127.0.0.1:8001/analyze/url",
+        `${API_URL}/analyze/url`,
         {
           method: "POST",
           headers: {

@@ -9,6 +9,7 @@ import Register from "./components/Register";
 import SettingsPage from "./components/Settings";
 import MyProfile from "./components/MyProfile";
 import { getScanHistory } from "./utils/scanHistory";
+import API_URL from "./utils/api";
 
 import { useEffect, useState } from "react";
 import {
@@ -137,7 +138,7 @@ useEffect(() => {
 
   if (!token) return;
 
-  fetch("http://127.0.0.1:8001/auth/me", {
+  fetch(`${API_URL}/auth/me`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,

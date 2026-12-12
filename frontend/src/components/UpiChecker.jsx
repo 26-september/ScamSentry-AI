@@ -4,6 +4,7 @@ import { validateUpiId } from "../utils/upiValidator";
 import upiDatabase from "../data/upiDatabase";
 import { saveScanHistory } from "../utils/scanHistory";
 import "./UpiChecker.css";
+import API_URL from "../utils/api";
 
 export default function UpiChecker() {
   const [upiId, setUpiId] = useState("");
@@ -47,7 +48,7 @@ const [loading, setLoading] = useState(false);
     const riskAnalysis = analyzeUpiRisk(cleanedId);
 
     const response = await fetch(
-      `http://127.0.0.1:8001/lookup/upi?upi_id=${encodeURIComponent(cleanedId)}`
+      `${API_URL}/lookup/upi?upi_id=${encodeURIComponent(cleanedId)}`
     );
 
     if (!response.ok) {

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import "./TransactionSimulator.css";
 import { saveScanHistory } from "../utils/scanHistory";
+import API_URL from "../utils/api";
 
 const initialForm = {
   sender_upi: "",
@@ -81,7 +82,7 @@ function TransactionSimulator() {
       setLoading(true);
 
       const response = await fetch(
-        "http://127.0.0.1:8001/analyze/transaction",
+        `${API_URL}/analyze/transaction`,
         {
           method: "POST",
           headers: {
